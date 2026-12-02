@@ -115,6 +115,16 @@
 %Breite der Grafiken in einer fbox:
 \newcommand{\linewidthwithoutfbox}{\linewidth-2\fboxsep-2\fboxrule}
 
+% Hängender Absatz mit einer Pfeil am Anfang
+\newlength{\arrowwidth}
+\settowidth{\arrowwidth}{\textrightarrow{}\ }
+\newcommand{\arrowparagraph}[1]{%
+  \par
+  \hangindent=\arrowwidth
+  \hangafter=1
+  \noindent\textrightarrow{}\ #1%
+}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Notationstabelle mit zwei Spalten mit variablen Spaltenbreite %
