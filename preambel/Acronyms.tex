@@ -6,8 +6,11 @@
 %% Beschreibung:
 %% ----------------------------------------------------------------------------------------
 %% \newacronym[]{}{}{} nimmt 4 Argumente
-%% - Im ersten, optionalen Argument (in Eckigen Klammern), kann die Pluralform definiert werden (Kurzform und Langform).
-%%   Außerdem kann hier Genitiv-, Dativ- und Akkusativ-Form definiert werden, sofern sich diese von der grundform unterscheiden.
+%% - Im ersten, optionalen Argument (in Eckigen Klammern), kann die Pluralform sowie ggf. weitere, vom Nominativ 
+%%      abweichende Schreibweisen des Begrifs in Genitiv, Dativ, Akkusativ (in Singular und Plural) angegeben werden
+%%      (Kurzform und Langform).
+%%      Dies geschieht als key={value} Angabe, z.B.für den Begriff "PC"
+%%      shortgenitive{PCs}, genitive={Personal Computers}, shortplural={PCs}, pluraldative={Personal Computern}
 %%   Falls der Akronym LaTeX-Befehle beinhaltet, kann hier eine alphanumerischer Sortierschlüssel definiert werden.
 %% - Zweites Argument ist das Schlüsselwort. Konvention: zur Markierung des Schlüsselwortes als solches
 %%   und zur Unterscheidung dieses von der Kurzform sollte dem Schlüsselwort ein "ac:" vorangestellt werden.

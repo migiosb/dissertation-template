@@ -30,7 +30,7 @@
 %% Deaktivieren von Hyperlinks auf das Glossar.
 \glsdisablehyper
 
-% Hinzufügen verschieder Zusatz-Formen für Glossareinträge ermöglichen (Genitiv, Dativ + Plural)
+% Hinzufügen verschiedener Zusatz-Formen für Glossareinträge ermöglichen (Genitiv, Dativ + Plural)
 % s. https://tex.stackexchange.com/questions/178725/how-to-use-glossaries-for-different-grammatical-acronym-forms
 % genitive
 \glsaddkey*
@@ -144,7 +144,7 @@
 
 % short accusative plural
 \glsaddkey*
- {shorttpluralaccusative}% key
+ {shortpluralaccusative}% key
  {\acrshort{\glslabel}}% default value
  {\glsentryshortpluralaccusative}% no link cs
  {\Glsentryshortpluralaccusative}% no link ucfirst cs
@@ -158,7 +158,7 @@
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
 	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glsshortgenitive{#1}% use only the short form
+         \glsshortgenitive{#1}% use only the short form
        }{% esle (acronym has not been used yet):
          \glsgenitive{#1} (\glsshortgenitive{#1})% use the long genitive form followed by the short form
          \glsunset{#1}% unset the "first use" flag
@@ -169,12 +169,28 @@
   }%
 }
 
-% ommand for usage of dative
+% command for usage of capitalized genitive:
+\newcommand{\Glsgen}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+      \ifglsused{#1}{% if this acronym has been used:
+        \Glsshortgenitive{#1}%use only the short form (capitalised)
+      }{% esle (acronym has not been used yet):
+        \Glsgenitive{#1} (\Glsshortgenitive{#1})% use the long genitive form followed by the short form
+        \glsunset{#1}% unset the "first use" flag
+      }%
+    }{% else (the entry is not an acronym):
+      \Glsgenitive{#1}%
+    }%
+  }%
+}
+
+% command for usage of dative
 \newcommand{\glsdat}[1]{%
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
-	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glsshortdative{#1}% use only the short form
+         \glsshortdative{#1}% use only the short form
        }{% esle (acronym has not been used yet):
          \glsdative{#1} (\glsshortdative{#1})% use the long genitive form followed by the short form
          \glsunset{#1}% unset the "first use" flag
@@ -185,14 +201,32 @@
   }%
 }
 
-% ommand for usage of accusative
+% command for usage of capitalised dative
+\newcommand{\Glsdat}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+       \ifglsused{#1}{% if this acronym has been used:
+         \Glsshortdative{#1}% use only the short form
+       }{% esle (acronym has not been used yet):
+         \Glsdative{#1} (\Glsshortdative{#1})% use the long genitive form followed by the short form
+         \glsunset{#1}% unset the "first use" flag
+         %\glsreset{#1}% reset the "first use" flag
+       }%
+       %\glsadd{#1}%
+    }{% else (the entry is not an acronym):
+       \Glsdative{#1}%
+    }%% fi
+  }%
+}
+
+% command for usage of accusative
 \newcommand{\glsacc}[1]{%
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
-	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glsshortaccusative{#1}% use only the short form
+         \glsshortaccusative{#1}% use only the short form
        }{% esle (acronym has not been used yet):
-         \glsaccusative{#1} (\glsshortacccusative{#1})% use the long accusative form followed by the short form
+         \glsaccusative{#1} (\glsshortaccusative{#1})% use the long accusative form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -201,12 +235,28 @@
   }%
 }
 
+% command for usage of capitalised accusative
+\newcommand{\Glsacc}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+       \ifglsused{#1}{% if this acronym has been used:
+         \Glsshortaccusative{#1}% use only the short form
+       }{% esle (acronym has not been used yet):
+         \Glsaccusative{#1} (\Glsshortaccusative{#1})% use the long accusative form followed by the short form
+         \glsunset{#1}% unset the "first use" flag
+       }%
+    }{% else (the entry is not an acronym):
+       \Glsaccusative{#1}%
+    }%% fi
+  }%
+}
+
 % command for usage of plural genitive:
 \newcommand{\glsplgen}[1]{%
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
-	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glssplgenitive{#1}% use only the short form
+         \glssplgenitive{#1}% use only the short form
        }{% esle (acronym has not been used yet):
          \glsplgenitive{#1} (\glssplgenitive{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
@@ -217,14 +267,30 @@
   }%
 }
 
+% command for usage of capitalised plural genitive:
+\newcommand{\Glsplgen}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+       \ifglsused{#1}{% if this acronym has been used:
+         \Glssplgenitive{#1}% use only the short form
+       }{% esle (acronym has not been used yet):
+         \Glspluralgenitive{#1} (\Glssplgenitive{#1})% use the long form followed by the short form
+         \glsunset{#1}% unset the "first use" flag
+       }%
+    }{% else (the entry is not an acronym):
+       \Glsplgenitive{#1}%
+    }%% fi
+  }%
+}
+
 % command for usage of plural dative
 \newcommand{\glspldat}[1]{%
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
-	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glsspldative{#1}% use only the short form
+         \glsspldative{#1}% use only the short form
        }{% esle (acronym has not been used yet):
-         \glsspldative{#1} (\glspldative{#1})% use the long form followed by the short form
+         \glspldative{#1} (\glsspldative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -233,14 +299,30 @@
   }%
 }
 
+% command for usage of capitalised plural dative
+\newcommand{\Glspldat}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+       \ifglsused{#1}{% if this acronym has been used:
+         \Glsspldative{#1}% use only the short form
+       }{% esle (acronym has not been used yet):
+         \Glspldative{#1} (\Glsspldative{#1})% use the long form followed by the short form
+         \glsunset{#1}% unset the "first use" flag
+       }%
+    }{% else (the entry is not an acronym):
+       \Glspldative{#1}%
+    }%% fi
+  }%
+}
+
 % command for usage of plural accusative
 \newcommand{\glsplacc}[1]{%
   \glsdoifexists{#1}{% do something only if the glossary entry has been defined
-	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
-	     \glssplaccusative{#1}% use only the short form
+         \glssplaccusative{#1}% use only the short form
        }{% esle (acronym has not been used yet):
-         \glssplaccusative{#1} (\glsplaccusative{#1})% use the long form followed by the short form
+         \glsplaccusative{#1} (\glssplaccusative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -249,20 +331,132 @@
   }%
 }
 
-%Define shortcuts similar to \ac \acl, acf, acp etc.
-\newcommand{\acgen}[1]{\glsgen{#1}}
-\newcommand{\acdat}[1]{\glsdat{#1}}
-\newcommand{\acacc}[1]{\glsacc{#1}}
-\newcommand{\acpgen}[1]{\glsplgen{#1}}
-\newcommand{\acpdat}[1]{\glspldat{#1}}
-\newcommand{\acpacc}[1]{\glsplacc{#1}}
-\newcommand{\acsgen}[1]{\glsshortgenitive{#1}}
-\newcommand{\acsdat}[1]{\glsshortdative{#1}}
-\newcommand{\acsacc}[1]{\glsshortacccusative{#1}}
-\newcommand{\aclgen}[1]{\glsgenitive{#1}}
-\newcommand{\acldat}[1]{\glsdative{#1}}
-\newcommand{\aclacc}[1]{\glsaccusative{#1}}
-% weitere noch zu definieren...
+% command for usage of capitalised plural accusative
+\newcommand{\Glsplacc}[1]{%
+  \glsdoifexists{#1}{% do something only if the glossary entry has been defined
+    \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
+       \ifglsused{#1}{% if this acronym has been used:
+         \Glssplaccusative{#1}% use only the short form
+       }{% esle (acronym has not been used yet):
+         \Glsplaccusative{#1} (\Glssplaccusative{#1})% use the long form followed by the short form
+         \glsunset{#1}% unset the "first use" flag
+       }%
+    }{% else (the entry is not an acronym):
+       \Glsplaccusative{#1}%
+    }%% fi
+  }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Define shortcuts similar to \ac, \Ac, \acs, \acl, \acf, \acp etc. aus glossaries-extra:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%%%%%%%%%%%%%
+% Singular: %
+%%%%%%%%%%%%%
+%
+% Verwendungsabhängiger Singular: bei erster Verwendung Langform + Kurzform, ansonsten Kurzform
+% \ac{...}                          % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acgen}[1]{\glsgen{#1}} % Genitiv
+\newcommand{\acdat}[1]{\glsdat{#1}} % Dativ
+\newcommand{\acacc}[1]{\glsacc{#1}} % Akkusativ
+%
+% Verwendungsabhängiger Singular mit automatischer Großschreibung des ersten Buchstabens
+% (bei erster Verwendung Langform + Kurzform, ansonsten Kurzform)
+% \Ac{...}                          % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acgen}[1]{\Glsgen{#1}} % Genitiv
+\newcommand{\Acdat}[1]{\Glsdat{#1}} % Dativ
+\newcommand{\Acacc}[1]{\Glsacc{#1}} % Akkusativ
+%
+% Singular, explizite Setzung der Kurzform
+% \acs{...}                                      % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acsgen}[1]{\glsshortgenitive{#1}}   % Genitiv
+\newcommand{\acsdat}[1]{\glsshortdative{#1}}     % Dativ
+\newcommand{\acsacc}[1]{\glsshortaccusative{#1}} % Akkusativ
+%
+% Singular, explizite Setzung der Kurzform, automatisch großgeschrieben
+% \Acs{...}                                      % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acsgen}[1]{\Glsshortgenitive{#1}}   % Genitiv
+\newcommand{\Acsdat}[1]{\Glsshortdative{#1}}     % Dativ
+\newcommand{\Acsacc}[1]{\Glsshortaccusative{#1}} % Akkusativ
+%
+% Singular, explizite Setzung der Langform
+% \acl{...}                                 % Nominativ, bereits existent in glossaries-extra
+\newcommand{\aclgen}[1]{\glsgenitive{#1}}   % Genitiv
+\newcommand{\acldat}[1]{\glsdative{#1}}     % Dativ
+\newcommand{\aclacc}[1]{\glsaccusative{#1}} % Akkusativ
+%
+% Singular, explizite Setzung der Langform, automatisch großgeschrieben
+% \Acl{...}                                 % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Aclgen}[1]{\Glsgenitive{#1}}   % Genitiv
+\newcommand{\Acldat}[1]{\Glsdative{#1}}     % Dativ
+\newcommand{\Aclacc}[1]{\Glsaccusative{#1}} % Akkusativ
+%
+% Singular, explizite Setzung von Lang- und Kurzform
+% \acf{...}                                                           % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acfgen}[1]{\glsgenitive{#1} (\glsshortgenitive{#1})}     % Genitiv
+\newcommand{\acfdat}[1]{\glsdative{#1} (\glsshortdative{#1})}         % Dativ
+\newcommand{\acfacc}[1]{\glsaccusative{#1} (\glsshortaccusative{#1})} % Akkusativ
+%
+% Singular, explizite Setzung von Lang- und Kurzform, automatisch großgeschrieben
+% \Acf{...}                                                           % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acfgen}[1]{\Glsgenitive{#1} (\Glsshortgenitive{#1})}     % Genitiv
+\newcommand{\Acfdat}[1]{\Glsdative{#1} (\Glsshortdative{#1})}         % Dativ
+\newcommand{\Acfacc}[1]{\Glsaccusative{#1} (\Glsshortaccusative{#1})} % Akkusativ
+%
+%%%%%%%%%%%
+% Plural: %
+%%%%%%%%%%%
+%
+% Verwendungsabhängiger Plural: bei erster Verwendung Langform + Kurzform, ansonsten Kurzform
+% \acp{...}                            % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acpgen}[1]{\glsplgen{#1}} % Genitiv
+\newcommand{\acpdat}[1]{\glspldat{#1}} % Dativ
+\newcommand{\acpacc}[1]{\glsplacc{#1}} % Akkusativ
+%
+% Verwendungsabhängiger Plural mit automatischer Großschreibung des ersten Buchstabens
+% (bei erster Verwendung Langform + Kurzform, ansonsten Kurzform)
+% \Acp{...}                            % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acpgen}[1]{\Glsplgen{#1}} % Genitiv
+\newcommand{\Acpdat}[1]{\Glspldat{#1}} % Dativ
+\newcommand{\Acpacc}[1]{\Glsplacc{#1}} % Akkusativ
+%
+% Plural, explizite Setzung der Kurzform
+% \acsp{...}                                    % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acspgen}[1]{\glssplgenitive{#1}}   % Genitiv
+\newcommand{\acspdat}[1]{\glsspldative{#1}}     % Dativ
+\newcommand{\acspacc}[1]{\glssplaccusative{#1}} % Akkusativ
+%
+% Plural, explizite Setzung der Kurzform, automatisch großgeschrieben
+% \Acsp{...}                                    % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acspgen}[1]{\Glssplgenitive{#1}}   % Genitiv
+\newcommand{\Acspdat}[1]{\Glsspldative{#1}}     % Dativ
+\newcommand{\Acspacc}[1]{\Glssplaccusative{#1}} % Akkusativ
+%
+% Plural, explizite Setzung der Langform
+% \aclp{}                                      % Nominativ, bereits existent in glossaries-extra
+\newcommand{\aclpgen}[1]{\glsplgenitive{#1}}   % Genitiv
+\newcommand{\aclpdat}[1]{\glspldative{#1}}     % Dativ
+\newcommand{\aclpacc}[1]{\glsplaccusative{#1}} % Akkusativ
+%
+% Plural, explizite Setzung der Langform, automatisch großgeschrieben
+% \Aclp{}                                      % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Aclpgen}[1]{\Glsplgenitive{#1}}   % Genitiv
+\newcommand{\Aclpdat}[1]{\Glspldative{#1}}     % Dativ
+\newcommand{\Aclpacc}[1]{\Glsplaccusative{#1}} % Akkusativ
+%
+% Plural, explizite Setzung von Lang- und Kurzform
+% \acfp{...}                                                           % Nominativ, bereits existent in glossaries-extra
+\newcommand{\acfpgen}[1]{\glsplgenitive{#1} (\glssplgenitive{#1})}     % Genitiv
+\newcommand{\acfpdat}[1]{\glspldative{#1} (\glsspldative{#1})}         % Dativ
+\newcommand{\acfpacc}[1]{\glsplaccusative{#1} (\glssplaccusative{#1})} % Akkusativ
+%
+% Plural, explizite Setzung von Lang- und Kurzform, automatisch großgeschrieben
+% \Acfp{...}                                                           % Nominativ, bereits existent in glossaries-extra
+\newcommand{\Acfpgen}[1]{\Glsplgenitive{#1} (\Glssplgenitive{#1})}     % Genitiv
+\newcommand{\Acfpdat}[1]{\Glspldative{#1} (\Glsspldative{#1})}         % Dativ
+\newcommand{\Acfpacc}[1]{\Glsplaccusative{#1} (\Glssplaccusative{#1})} % Akkusativ
+
 
 
 %%\newglossary[alg]{acronym}{acr}{acn}{\acronymname} %Unnötig durch die Option "acronym" des glossaries-Pakets.

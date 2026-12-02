@@ -36,21 +36,24 @@
 %% Beschreibung:
 %% ----------------------------------------------------------------------------------------
 %% \myglossaryentry[]{}{}{} nimmt 4 Argumente
-%% Im ersten, optionalen Argument (in Eckigen Klammern), kann die Pluralform definiert werden
-%% Außerdem kann hier der Sortierschlüssel definiert werden, falls der Akronym LaTeX-Befehle beinhaltet
+%% Im ersten, optionalen Argument (in Eckigen Klammern), kann die Pluralform sowie ggf. weitere, vom Nominativ 
+%%      abweichende Schreibweisen des Begrifs in Genitiv, Dativ, Akkusativ angegeben werden.
+%%      Dies geschieht in Form key={value}, z.B.für den Begriff "Glossar"
+%%      [genitive={Glossars}, pluraldative={Glossaren}]
+%%      Außerdem kann hier der Sortierschlüssel definiert werden, falls der Akronym LaTeX-Befehle beinhaltet
 %% Zweites Argument ist das Schlüsselwort. Konvention: zur Markierung des Schlüsselwortes als solches
-%%    und zur Unterscheidung dieses von der Kurzform sollte dem Schlüsselwort ein "ac:" vorangestellt werden.
+%%      und zur Unterscheidung dieses von der Kurzform sollte dem Schlüsselwort ein "ac:" vorangestellt werden.
 %% Drittes Argument ist das eigentliche Akronym.
 %% Viertes Argument ist die Langform.
 %% ----------------------------------------------------------------------------------------
 %% \myglossaryentry[]{}{}{} nimmt 5 Argumente
 %% Im ersten, optionalen Argument (in Eckigen Klammern), kann die Pluralform definiert werden
-%% Außerdem kann hier der Sortierschlüssel definiert werden, falls der Akronym LaTeX-Befehle beinhaltet
+%%      Außerdem kann hier der Sortierschlüssel definiert werden, falls der Akronym LaTeX-Befehle beinhaltet
 %% Zweites Argument ist das Schlüsselwort. Konvention: zur Markierung des Schlüsselwortes als solches
 %%    und zur Unterscheidung dieses von der Kurzform sollte dem Schlüsselwort ein "ac:" vorangestellt werden.
 %% Drittes Argument ist das Schlüsselwort des Überbegriffs
-%% Drittes Argument ist das eigentliche Akronym.
-%% Viertes Argument ist die Langform.
+%% Viertes Argument ist das eigentliche Akronym.
+%% Fünftes Argument ist die Langform.
 %% ----------------------------------------------------------------------------------------
 %%
 %% ----------------------------------------------------------------------------------------
@@ -58,7 +61,7 @@
 %% ----------------------------------------------------------------------------------------
 \myglossaryentry[genitive={Glossars},
                  plural={Glossare},
-								 pluraldative={Glossaren}]%
+                 pluraldative={Glossaren}]%
                 {gls:Glossar}{Glossar}{alphabetisch sortierte Liste von Begriffen mit Erklärung}
 %% ----------------------------------------------------------------------------------------
 \myglossarysubentry[plural={Untereinträge},%
@@ -183,10 +186,10 @@
                 von Diagrammen aller Art (\inkl 3D-Diagramme) direkt aus LaTeX heraus ermöglicht.}
 \myglossaryentry[plural={Pakete},%
                  genitive={Pakets}]%
-								{gls:pkg}{Paket}{Ein LaTeX-Paket besteht aus einer oder mehrerer Dateien,
-								die entweder vorhandene Kernfunktionen von LaTeX umdefinieren und so das Verhalten
-								derselbigen \bzw das Erscheinungsbild des fertigen Dokuments verändern
-								oder die zusätzliche Befehle zur Verfügung stellen.}
+                 {gls:pkg}{Paket}{Ein LaTeX-Paket besteht aus einer oder mehrerer Dateien,
+                 die entweder vorhandene Kernfunktionen von LaTeX umdefinieren und so das Verhalten
+                 derselbigen \bzw das Erscheinungsbild des fertigen Dokuments verändern
+                 oder die zusätzliche Befehle zur Verfügung stellen.}
 \myglossaryentry{gls:postscript}{PostScript}{Eine von Adobe 1984 entwickelte Seitenbeschreibungssprache.}
 %% ----------------------------------------------------------------------------------------
 %%
@@ -214,10 +217,10 @@
 %% ----------------------------------------------------------------------------------------
 \myglossaryentry[plural={Umgebungen}]%
                 {gls:umgebung}{Umgebung}{Ein Bereich im LaTeX-Code der mit
-								\texttt{begin} eingeleitet und mit \texttt{end} beendet wird.
-								Umgebungen können auch verschachtelt sein.}
+                                         \texttt{begin} eingeleitet und mit \texttt{end} beendet wird.
+                                         Umgebungen können auch verschachtelt sein.}
 \myglossaryentry{gls:utf8}{UTF-8}{Ein Schema zur Kodierung von Zeichen in computerverarbeitbarer Form,
-                             die Zeichen aus allen Sprachen umfasst.}
+                                  die Zeichen aus allen Sprachen umfasst.}
 %% ----------------------------------------------------------------------------------------
 %%
 %% V
