@@ -4,30 +4,27 @@
 \index{Bibliografie}\index{Literaturverzeichnis}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-Defaultmäßig befinden sich alle Literaturangaben in der Datei
-\printfilepathquoted{bib/Diss.bib}.
-Falls ein davon abweichender Pfad oder zusätzliche Literaturdatenbanken
-verwendet werden sollen, können entsprechende Pfade in der Datei
-\printfilepathquoted{preambel/AllePfade.tex} mit
-\lstinline|\addbibresource{...}|
-festgelegt werden.
-Bitte beachten, dass bei den Literaturdatenbanken kein \gls{gls:bibtex}-,
-sondern \gls{gls:biblatex}-Format verwendet werden soll,
-also Umlaute direkt eingegeben werden können.
-
 Die Vorlage ermöglicht es, neben dem Haupt"=Literaturverzeichnis
-jeweils separat durchnummerierte Listen der eigenen Publikationen und Patente
+jeweils separat durchnummerierte Listen eigener Publikationen und Patente
 sowie der betreuten studentischen Arbeiten zu erstellen.
 Standardmäßig werden alle Literaturangaben aus der Hauptliteraturdatenbank
 \printfilepathquoted{bib/Diss.bib} extrahiert.
-Durch Änderung der Definitionen der Pfade
+
+Falls ein davon abweichender Pfad verwendet werden soll oder zusätzliche Literaturdatenbanken
+eingebunden werden sollen, können diese in der Datei
+\printfilepathquoted{preambel/AllePfade.tex} mit %dem Befehl
+\lstinline|\addbibresource{...}|
+festgelegt werden.
+
+Falls erwünscht, können jeweils eigene, speziell dafür angelegte Datenbanken 
+für die einzelnen Auflistungen verwendet werden.
+Die geschieht durch die Anpassung der Definitionen von
 \printkeyword{bibpathOwnPatents},
 \printkeyword{bibpathOwnPublications} und
-\printkeyword{bibpathStudentTheses}
-in der Datei
-\printfilepathquoted{preambel/AllePfade.tex}
-können jedoch für die einzelnen Auflistungen 
-jeweils eigene, speziell dafür angelegte Datenbanken verwendet werden.
+\printkeyword{bibpathStudentTheses}.
+%in der Datei
+%\printfilepathquoted{preambel/AllePfade.tex}
+%für die einzelnen Auflistungen .
 
 Die Einbindung der Literaturverzeichnisse in das Manuskript erfolgt in der Datei
 \printfilepathquoted{content/Inhalt-BackMatter.tex}.
@@ -52,8 +49,8 @@ oder
 \lstinline|keyword=supervised|
 in der Optionenliste des jeweiligen
 \lstinline|printbibliography|"=Befehls.
-Dazu müssen die Literatureinträge in der Literaturdatenbank freilich
-entsprechend jeweils mit der Angabe
+Damit das funktioniert, müssen die betroffenen Einträge in der Literaturdatenbank natürlich
+erst einmal entsprechend jeweils mit der Angabe
 \lstinline|keywords = {ownpubl}|,
 \lstinline|keywords = {ownpatent}|
 oder
@@ -61,7 +58,7 @@ oder
 versehen werden.
 
 Bei Verwendung separater Literaturdatenbanken für die einzelnen Zusatzverzeichnisse
-oder bei einer expliziten Aufzählung der einzelnen Veröffentlichungen mit dem
+oder bei einer expliziten Aufzählung einzelner Veröffentlichungen mit dem
 \lstinline|\nocite{Quelle1,Quelle2,...,QuelleN}|"=Befehl,
 ist eine Filterung der Literaturdatenbank nach einem Keyword nicht notwendig.
 Damit könnte die Notwendigkeit von Zusatzangaben in der Literaturdatenbank entfallen.

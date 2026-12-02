@@ -40,7 +40,7 @@ Im ersten Abschnitt stehen die sogenannten \index{Magic Comments}\enquote{Magic 
 Aktuell sind sie jedoch auskommentiert.%
 \footnote{Magic Comments fangen mit \enquote{\texttt{\%~!TeX}} an und geben an, welche Kodierung für die Dateien verwendet wird 
 und welche Programme für die Kompilierung des Quelltextes und der Bibliografie verwendet werden sollen.
-Außerdem kann damit angegeben werden, welche Sprache für die Rechtschreibprüfung innerhalb der \index{IDE}\acsgen{ac:IDE} verwendet werden soll.
+Außerdem kann damit angegeben werden, welche Sprache für die Rechtschreibprüfung innerhalb der \index{IDE}\acsdat{ac:IDE} verwendet werden soll.
 Da es aktuell keine dokumentierte Möglichkeit gibt, Aufruf für \printkeyword{makeglossaries} miteinzubinden,
 führt eine Übernahme der durch die \enquote{Magic Comments} vordefinierten Reihenfolge dazu, dass keine Glossare generiert werden.
 Daher sind die \enquote{Magic Comments} aktuell durch ein zusätzliches Prozentzeichen deaktiviert.}
@@ -93,9 +93,9 @@ Es empfiehlt sich, die bestehende Struktur (zumindest jedoch die beiden Dateien
 als Vorlage zu übernehmen.
 
 Zur besseren Übersicht und zur Vereinfachung der Fehlersuche wird empfohlen,
-die einzelnen Unterkapitel ebenfalls als separate Dateien in Unterverzeichnissen von \printfilepathquoted{./content/} anzulegen
+die einzelnen Unterkapitel eines Kapitels ebenfalls als separate Dateien in Unterverzeichnissen von \printfilepathquoted{./content/} anzulegen
 und sie mit den \verb+\input{}+-Direktiven in die jeweiligen Kapitel-Dateien einzubinden
-(s. Quelltext der Datei \printfilepathquoted{content/Inhalt-Examples.tex}).
+(hierbei kann man sich an dem Quelltext der Datei \printfilepathquoted{content/Inhalt-Examples.tex} orientieren).
 Dies erlaubt die einzelnen Unterkapitel bei Bedarf leichter zu verschieben 
 oder mit einem einzigen \%-Zeichen temporär auszukommentieren 
 und erleichtert so die Fehlersuche.
@@ -151,7 +151,7 @@ Bei den \index{TikZ}\index{Bild!TikZ}\gls{gls:tikz}-Zeichnungen handelt es sich 
 die mit dem \verb+\input+-Befehl eingebunden werden.
 Für eine einfache Verwaltung wird empfohlen, Binärbilder im Verzeichnis \printfilepathquoted{./images/} abzulegen.
 Zusätzliche Pfade können in der Datei \printfilepathquoted{./preambel/AllePfade.tex} definiert werden.
-Die \gls{gls:tikz}-Quellcode-Dateien sollten im Verzeichnis \printfilepathquoted{./figures-src/} abgelegt werden.
+Die Quellcode-Dateien der \gls{gls:tikz}-Grafiken sollten im Verzeichnis \printfilepathquoted{./figures-src/} abgelegt werden.
 Während des Kompilierens werden für jede \gls{gls:tikz}-Zeichnung im Verzeichnis \printfilepathquoted{./figures-compiled/} mehrere Dateien erzeugt.
 Der Inhalt dieses Verzeichnisses kann gefahrlos gelöscht werden.
 Weitere Hinweise und Beispiele zur Einbindung von Grafiken finden sich in \cref{sec:Bilder}.
@@ -204,10 +204,10 @@ und so die Anzahl der farbig zu druckenden Seiten reduziert wird,
 
 \item \justifying mit der Einstellung
 \lstinline|\setUserDefinedBoolean{useCMYKcolors}{true}|
-eine Farbkonvertierung aller Farben in den CMYK-Farbraum für den Offset-Druck vorgenommen werden.
-Diese Einstellung sollte nur für die Druckversion vorgenommen werden.%
-\footnote{Da manche RGB-Farben bei der Konvertierung in den CMYK-Farbraum blass aussehen,
-ist es sinnvoll, eine Alternativversion der betroffenen Farben im CYMK-Farbraum zu definieren,
+eine Farbkonvertierung aller Farben in den CMYK"=Farbraum für den Offset-Druck vorgenommen werden.
+Diese Einstellung sollte nur für die finale Druckversion vorgenommen werden.%
+\footnote{Da manche RGB-Farben bei der Konvertierung in den CMYK"=Farbraum blass aussehen,
+ist es sinnvoll, eine Alternativversion der betroffenen Farben im CYMK"=Farbraum zu definieren,
 die gut aussieht.
 Beispiele dafür gibt es in der Datei \printfilepathquoted{./preambel/ColorSettings.tex}.
 Vorzugsweise sollten aber die KIT-Corporate-Identity-Farben verwendet werden,
