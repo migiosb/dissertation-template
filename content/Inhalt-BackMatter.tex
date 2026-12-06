@@ -171,18 +171,24 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 % Abbildungs- und Tabellenverzeichnis  %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showListOfFigures}
-\listoffigures
 \cleardoublepage
+\phantomsection
+\listoffigures
+%\cleardoublepage
 \end{showListOfFigures}%
 %
 \begin{showListOfTables}
-\listoftables
 \cleardoublepage
+\phantomsection
+\listoftables
+%\cleardoublepage
 \end{showListOfTables}%
 %
 \begin{showListOfListings}
-\lstlistoflistings
 \cleardoublepage
+\phantomsection
+\lstlistoflistings
+%\cleardoublepage
 \end{showListOfListings}%
 %
 %
@@ -205,6 +211,8 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showListOfAcronyms}%
 \IfDefined{printglossary}{%
+	\cleardoublepage
+	%\phantomsection
 	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	%\printacronyms
@@ -214,7 +222,6 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 	%\glssetwidest[2]{Untereintraglänge}% <--- Hier längstes Wort unter den Glossar-Untereinträgen der 2 Ebene
 	\printglossary[type=\acronymtype,style=alttree]
 }%
-\cleardoublepage
 \end{showListOfAcronyms}%
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -222,11 +229,12 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showNomenclature}%
 \IfDefined{printnomenclature}{%
+	\cleardoublepage
 	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	\printnomenclature
 }%
-\cleardoublepage
+%\cleardoublepage
 \end{showNomenclature}%
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -234,6 +242,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showGlossary}%
 \IfDefined{printglossary}{%
+	\cleardoublepage
 	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	%\printglossary
@@ -247,7 +256,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 	%\glssetwidest[2]{Untereintraglänge}% <--- Hier längstes Wort unter den Glossar-Untereinträgen der 2 Ebene
 	\printglossary[style=alttree]
 }%
-\cleardoublepage
+%\cleardoublepage
 \end{showGlossary}%
 %
 %
@@ -258,6 +267,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%             Anhang             %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showAppendix}
+\cleardoublepage
 \appendix
 % Platziere einen Verweis auf 'Anhang'
 % ins Inhaltsverzeichnis
@@ -268,7 +278,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %
 % Reset the PDF bookmark level
 \bookmarksetup{startatroot}
-\cleardoublepage
+%\cleardoublepage
 \end{showAppendix}%
 %
 %
@@ -279,13 +289,14 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 \begin{showIndex}%
 % Platziere einen Verweis auf das Stichwortverzeichnis
 % ins Inhaltsverzeichnis
-\phantomsection
 \IfDefined{printindex}{%
+	\cleardoublepage
+	\phantomsection
 	\addcontentsline{toc}{chapter}{\indexname}%
 	\setlength{\LTleft}{-5pt}% Einzug entfernen (Forderung des KSP-Verlages)
 	%\renewcommand{\indexname}{\TransIndexName}%
 	\printindex
-	\cleardoublepage
+%	\cleardoublepage
 }%
 \end{showIndex}%
 %
@@ -295,6 +306,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%         Liste der TODOs        %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showTODOs}
+\cleardoublepage
 \phantomsection
 % Zum Inhaltsverzeichnis hinzufügen
 \todototoc
