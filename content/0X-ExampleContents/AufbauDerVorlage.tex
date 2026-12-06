@@ -72,7 +72,7 @@ Der Unterschied zwischen den beiden Befehlen wird \href{https://texwelt.de/wisse
 \verb+\input{file}+ lädt die Datei an Ort und Stelle in die Ziel-Datei und ist äquivalent
 als ob man den Text in \printkeyword{file} direkt in die Ziel-Datei geschrieben hätte.
 \verb+\input+ kann letztlich überall für jede Art Datei verwendet werden und kann auch verschachtelt angewendet werden,
-d.h. eine eingebundene Datei kann ihrerseits Dateien mit \verb+\input+ einbinden.
+\dhe eine eingebundene Datei kann ihrerseits Dateien mit \verb+\input+ einbinden.
 
 \verb+\include{file}+ hingegen führt zunächst einmal ein \verb+\clearpage+ aus bevor es \verb+\input{file}+ ausführt.
 Im Gegensatz zu \verb+\input+ kann eine Datei, die mit \verb+\include+ eingebunden wird,
@@ -102,25 +102,27 @@ und erleichtert so die Fehlersuche.
 
 Teile des Manuskriptes lassen sich temporär ausblenden, auch ohne sie auskommentieren zu müssen.
 Man kann dies bewerkstelligen, indem man den auszublendenden Inhalt 
-in eine LaTeX"=Umgebung setzt, welche ihren Inhalt abhängig vom Wert einer Variable anzeigt oder \enquote{schluckt}.
-Das funktioniert mit einzelnen Wörtern, ganzen Textpassagen und mit durch \verb+\input{}+ oder \verb+\include{}+ eingebundenen Dateien.
+in eine LaTeX"=Umgebung setzt, die ihren Inhalt abhängig vom Wert einer Variable anzeigt oder \enquote{schluckt}.
+Das funktioniert für einzelne Wörter, Textpassagen und für mittels \verb+\input{}+ oder \verb+\include{}+ eingebundenen Dateien.
 So sind beispielsweise alle Anleitungskapitel in die Umgebung \enquote{showExamples} gesetzt,
-d.h. zwischen \lstinline|\begin{showExamples}| und \lstinline|\end{showExamples}| eingeschlossen.
-Die Definition dieser Umgebung und Festlegung ihres Verhaltens 
-passiert in der Datei \printfilepathquoted{./preambel/AlleSchalter.tex}
-mittels der Definition
+\dhe zwischen \lstinline|\begin{showExamples}| und \lstinline|\end{showExamples}| eingeschlossen.
+Die Definition dieser Umgebung und Festlegung ihres Verhaltens geschieht in der Datei
+\printfilepathquoted{./preambel/AlleSchalter.tex} mittels 
 \lstinline|\setUserDefinedBoolean{showExamples}{true}|.
+%Ist der Wert des zweiten Arguments auf \printkeyword{true} gesetzt, wird der Inhalt eingeblendet,
+%setzt man den Wert auf \printkeyword{false}, wird der Inhalt ausgeblendet.
 Der Wert \printkeyword{true} bedeutet Inhalt einblenden und \printkeyword{false} -- Inhalt ausblenden.
 
-Mit \lstinline|\setUserDefinedBoolean{IrgendeinName}{Bool-Wert}| kann man an dieser Stelle bei Bedarf eigene Umgebungen definieren.
-Alles, was im weiteren LaTeX-Quellcode zwischen
+Mittels \lstinline|\setUserDefinedBoolean{IrgendeinName}{Bool-Wert}|
+kann man an dieser Stelle bei Bedarf eigene Umgebungen definieren.
+Alles, was im weiteren LaTeX"=Quellcode zwischen
 \lstinline|\begin{IrgendeinName}| und \lstinline|\end{IrgendeinName}| steht,
 wird je nach dem spezifizierten Boolean-Wert entweder angezeigt oder ausgeblendet.
 
-Der Vorteil dieser Vorgehensweise gegenüber einem einfachen Auskommentieren 
-liegt \ua darin, dass die zwischen
+Speziell bei Einbindung von ganzen Dateien liegt der Vorteil einer solchen Vorgehensweise
+gegenüber einem einfachen Auskommentieren \ua darin, dass die zwischen
 \lstinline|\begin{showInhaltXXX}| und \lstinline|\end{showInhaltXXX}|
-eingebundenen Dateien weiterhin im Verzeichnisbaum vom LaTeX"=\ac{ac:IDE}
+eingebundenen Dateien weiterhin im Verzeichnisbaum von LaTeX"=\acp{ac:IDE}
 sichtbar bleiben und bei Bedarf schnell als Referenz aufgerufen werden können.
 
 
