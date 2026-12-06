@@ -167,7 +167,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
  
-       - name: Report compilation failure
+      - name: Report compilation failure
         if: needs.build.outputs.compile_outcome == 'failure'
         run: |
           echo "LaTeX compilation failed."
