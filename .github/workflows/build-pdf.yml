@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +22,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Compile Diss.tex
+        id: compile
         uses: xu-cheng/latex-action@v4
         with:
           root_file: Diss.tex
@@ -29,13 +30,29 @@ jobs:
           os: debian
           extra_system_packages: xindy
           post_compile: mv Diss.pdf Anleitung.pdf
-          
-            
+
+      # Publish PDF only after successful compilation          
+      - name: Publish last successful PDF
+        if: steps.compile.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view stable >/dev/null 2>&1; then
+            gh release create stable \
+              --title "Latest successful build" \
+              --notes "Latest successfully compiled dissertation guide."
+          fi
+
+          gh release upload stable Anleitung.pdf --clobber
+
+      # Keep complete logs as private workflow artifacts
       - name: Upload LaTeX logs
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: latex-logs
+          retention-days: 14
+          if-no-files-found: warn
           path: |
             Diss.log
             Diss.fls
@@ -52,31 +69,107 @@ jobs:
             Diss.glg
             Diss.gls
             Diss.glo
-          if-no-files-found: warn
 
-
+      # Prepare public diagnostic website
       - name: Prepare Pages site
+        if: always()
         run: |
           mkdir -p site
-          cp Anleitung.pdf site/Anleitung.pdf
+          mkdir -p site/logs
+
+          for file in Diss.log Diss.blg Diss.glg Diss.ilg; do
+            if [ -f "$file" ]; then
+              cp "$file" site/logs/
+            fi
+          done
+
           cat > site/index.html <<'EOF'
           <!doctype html>
-          <html><body><h1>Dissertationsvorlage</h1>
-          <p><a href="Anleitung.pdf">Anleitung</a></p>
+          <html lang="de">
+          <head><meta charset="utf-8"><title>Dissertationsvorlage</title></head>
+          <body>
+          <h1>Dissertationsvorlage</h1>
+          <p>
+            <a href="https://github.com/migiosb/dissertation-template/releases/download/stable/Anleitung.pdf">
+              Download der letzten erfolgreich kompilierten Anleitungsversion
+            </a>
+          </p>
+          <p><a href="logs/">LaTeX-Kompilierungsprotokolle</a></p>
           </body></html>
           EOF
 
+          python3 - <<'PY'
+          from pathlib import Path
+          import html
+          import re
+
+          logs = Path("site/logs")
+          pattern = re.compile(
+              r"^(?:!|LaTeX Warning:|Package .+ Warning:|"
+              r"Class .+ Warning:|Package .+ Error:|"
+              r"Overfull \\[hv]box|Underfull \\[hv]box|"
+              r"WARN\s+-|ERROR\s+-)",
+              re.IGNORECASE
+          )
+
+          findings = []
+          for logfile in sorted(logs.glob("*")):
+              if logfile.suffix not in (".log", ".blg", ".glg", ".ilg"):
+                  continue
+              for number, line in enumerate(
+                  logfile.read_text(errors="replace").splitlines(), 1
+              ):
+                  if pattern.search(line):
+                      findings.append((logfile.name, number, line))
+
+          links = "".join(
+              f'<li><a href="{html.escape(f.name)}">{html.escape(f.name)}</a></li>'
+              for f in sorted(logs.iterdir()) if f.is_file()
+          )
+
+          report = "".join(
+              f'<li><strong>{html.escape(name)}:{number}</strong>'
+              f'<pre>{html.escape(line)}</pre></li>'
+              for name, number, line in findings
+          ) or "<li>Keine passenden Warnungen oder Fehler gefunden.</li>"
+
+          (logs / "index.html").write_text(
+              """<!doctype html>
+          <html lang="de"><meta charset="utf-8">
+          <title>LaTeX-Diagnose</title>
+          <body>
+          <h1>LaTeX-Kompilierungsdiagnose</h1>
+          <p>Erkannte Meldungen: """ + str(len(findings)) + """</p>
+          <h2>Warnungen und Fehler</h2><ul>""" + report + """</ul>
+          <h2>Vollständige Protokolle</h2><ul>""" + links + """</ul>
+          <p><a href="../">Zurück</a></p>
+          </body></html>""",
+              encoding="utf-8"
+          )
+          PY
+
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        if: always()
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+ 
+       - name: Report compilation failure
+        if: needs.build.outputs.compile_outcome == 'failure'
+        run: |
+          echo "LaTeX compilation failed."
+          echo "The last successful PDF remains available."
+          exit 1
