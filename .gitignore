@@ -6,6 +6,7 @@
 *.bak
 *.bbl
 *.bcf
+*.bcf-SAVE-ERROR
 *.blg
 *.db
 *.dvi
