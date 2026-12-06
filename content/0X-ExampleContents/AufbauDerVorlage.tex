@@ -33,15 +33,15 @@ Ihre Bedeutung ist in \cref{tab:StrukturDerVorlage} zusammengefasst.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 Die Hauptdatei ist die Datei \printfilepathquoted{Diss.tex}.
-Sie ist verhältnismäßig kurz, da die Hauptinhalte in andere Dateien ausgelagert sind, welche mit Hilfe des \lc{input\{\}} \bzw des \lc{include\{\}}-Befehls eingebunden werden.
+Sie ist verhältnismäßig kurz, da die Hauptinhalte in andere Dateien ausgelagert sind, welche mithilfe der Befehle \lc{input\{\}} \bzw \lc{include\{\}} eingebunden werden.
 Die Hauptdatei besteht im Wesentlichen aus drei Abschnitten.
 
-Im ersten Abschnitt stehen die sogenannten \index{Magic Comments}\enquote{Magic comments}, mit deren Hilfe manche \LaTeX"=\acrshortpl{ac:IDE} (wie \zB TeXStudio) sich selbst vorkonfigurieren können.
+Im ersten Abschnitt stehen die sogenannten \index{Magic Comments}\enquote{Magic comments}, mit deren Hilfe manche LaTeX"=\acrshortpl{ac:IDE} (wie \zB TeXStudio) sich selbst vorkonfigurieren können.
 Aktuell sind sie jedoch auskommentiert.%
 \footnote{Magic Comments fangen mit \enquote{\texttt{\%~!TeX}} an und geben an, welche Kodierung für die Dateien verwendet wird 
 und welche Programme für die Kompilierung des Quelltextes und der Bibliografie verwendet werden sollen.
 Außerdem kann damit angegeben werden, welche Sprache für die Rechtschreibprüfung innerhalb der \index{IDE}\acsdat{ac:IDE} verwendet werden soll.
-Da es aktuell keine dokumentierte Möglichkeit gibt, Aufruf für \printkeyword{makeglossaries} miteinzubinden,
+Da es aktuell keine dokumentierte Möglichkeit gibt, Aufruf von \printkeyword{makeglossaries} miteinzubinden,
 führt eine Übernahme der durch die \enquote{Magic Comments} vordefinierten Reihenfolge dazu, dass keine Glossare generiert werden.
 Daher sind die \enquote{Magic Comments} aktuell durch ein zusätzliches Prozentzeichen deaktiviert.}
 
@@ -52,7 +52,7 @@ Dort werden die zu ladenden Pakete, Layout"=Parameter sowie alle weiteren Einste
 Im dritten Abschnitt werden die einzelnen Inhalte der Arbeit eingebunden.
 Deren Einbindung ist im \cref{sec:Unterkapiteln} beschrieben.
 
-Das beim Kompilieren entstehende PDF-Datei heißt \printfilepathquoted{Diss.pdf}.
+Die beim Kompilieren entstehende PDF-Datei heißt \printfilepathquoted{Diss.pdf}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection[Einbindung von Unterkapiteln]{Einbindung von Unterkapiteln}%
@@ -100,29 +100,28 @@ Dies erlaubt die einzelnen Unterkapitel bei Bedarf leichter zu verschieben
 oder mit einem einzigen \%-Zeichen temporär auszukommentieren 
 und erleichtert so die Fehlersuche.
 
-Teile des Manuskriptes lassen sich ebenfalls ausblenden, ohne sie auskommentieren zu müssen,
-indem man den auszublendenden Text zwischen
-\lstinline|\begin{ShowInhaltXXX}| und \lstinline|\end{ShowInhaltXXX}| einschließt.
-Hierzu ist in der Datei \printfilepathquoted{preambel/AlleSchalter.tex}
-eine entsprechende \LaTeX{}"=Umgebung mittels
-\lstinline|\setUserDefinedBoolean{showInhaltXXX}{Bool-Wert}| zu definieren und
-auf \printkeyword{true} (Inhalt einblenden) 
-oder \printkeyword{false} (Inhalt ausblenden) zu setzen.%
-%
-\footnote{Die Befehle
-\lstinline|\setUserDefinedBoolean{IrgendeinName}{Bool-Wert}| 
-sind spezielle Makros, die jeweils eine Boolean-Variable mit dem entsprechenden Wert definieren,
-sowie eine \LaTeX"=Umgebung \printkeyword{IrgendeinName},
-Alles, was im weiteren \LaTeX-Quellcode zwischen
+Teile des Manuskriptes lassen sich temporär ausblenden, auch ohne sie auskommentieren zu müssen.
+Man kann dies bewerkstelligen, indem man den auszublendenden Inhalt 
+in eine LaTeX"=Umgebung setzt, welche ihren Inhalt abhängig vom Wert einer Variable anzeigt oder \enquote{schluckt}.
+Das funktioniert mit einzelnen Wörtern, ganzen Textpassagen und mit durch \verb+\input{}+ oder \verb+\include{}+ eingebundenen Dateien.
+So sind beispielsweise alle Anleitungskapitel in die Umgebung \enquote{showExamples} gesetzt,
+d.h. zwischen \lstinline|\begin{showExamples}| und \lstinline|\end{showExamples}| eingeschlossen.
+Die Definition dieser Umgebung und Festlegung ihres Verhaltens 
+passiert in der Datei \printfilepathquoted{./preambel/AlleSchalter.tex}
+mittels der Definition
+\lstinline|\setUserDefinedBoolean{showExamples}{true}|.
+Der Wert \printkeyword{true} bedeutet Inhalt einblenden und \printkeyword{false} -- Inhalt ausblenden.
+
+Mit \lstinline|\setUserDefinedBoolean{IrgendeinName}{Bool-Wert}| kann man an dieser Stelle bei Bedarf eigene Umgebungen definieren.
+Alles, was im weiteren LaTeX-Quellcode zwischen
 \lstinline|\begin{IrgendeinName}| und \lstinline|\end{IrgendeinName}| steht,
-wird je nach dem spezifizierten Wert entweder angezeigt (\printkeyword{true}) 
-oder ausgeblendet (\printkeyword{false}).
+wird je nach dem spezifizierten Boolean-Wert entweder angezeigt oder ausgeblendet.
+
 Der Vorteil dieser Vorgehensweise gegenüber einem einfachen Auskommentieren 
 liegt \ua darin, dass die zwischen
-\lstinline|\begin{IrgendeinName}| und \lstinline|\end{IrgendeinName}|
-eingebundenen Dateien weiterhin im Verzeichnisbaum vom TeXnicCenter \etc
-sichtbar bleiben und bei Bedarf schnell als Referenz aufgerufen werden können.}
-
+\lstinline|\begin{showInhaltXXX}| und \lstinline|\end{showInhaltXXX}|
+eingebundenen Dateien weiterhin im Verzeichnisbaum vom LaTeX"=\ac{ac:IDE}
+sichtbar bleiben und bei Bedarf schnell als Referenz aufgerufen werden können.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -134,7 +133,7 @@ sichtbar bleiben und bei Bedarf schnell als Referenz aufgerufen werden können.}
 Es wird davon ausgegangen, dass sich sämtliche Bibliografie-Angaben in der Datei
 \printfilepathquoted{./bib/Diss.bib} befinden.
 Sollten mehrere Bibliografie-Dateien verwendet werden, können diese in der Datei
-\printfilepathquoted{./preamble/AllePfade.tex} gesetzt werden.
+\printfilepathquoted{./preambel/AllePfade.tex} gesetzt werden.
 Details dazu gibt es im \cref{sec:Literaturverzeichnisse}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -145,8 +144,8 @@ Details dazu gibt es im \cref{sec:Literaturverzeichnisse}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 Bilder \bzw \index{Zeichnung|see{Bild}}Zeichnungen werden auf zwei Arten eingebunden.
-Bilder im \index{Bild!Binär-}Binärformat (PNG, JPEG, TIFF, PDF, \etc)
-werden mit \lc{includegraphics}-Befehl eingebunden. 
+Bilder im \index{Bild!Binär-}Binärformat (PNG, JPEG, PDF, \etc)
+werden mit dem Befehl \lc{includegraphics} eingebunden. 
 Bei den \index{TikZ}\index{Bild!TikZ}\gls{gls:tikz}-Zeichnungen handelt es sich um reguläre TeX-Quellcode-Dateien,
 die mit dem \verb+\input+-Befehl eingebunden werden.
 Für eine einfache Verwaltung wird empfohlen, Binärbilder im Verzeichnis \printfilepathquoted{./images/} abzulegen.
@@ -207,7 +206,7 @@ und so die Anzahl der farbig zu druckenden Seiten reduziert wird,
 eine Farbkonvertierung aller Farben in den CMYK"=Farbraum für den Offset-Druck vorgenommen werden.
 Diese Einstellung sollte nur für die finale Druckversion vorgenommen werden.%
 \footnote{Da manche RGB-Farben bei der Konvertierung in den CMYK"=Farbraum blass aussehen,
-ist es sinnvoll, eine Alternativversion der betroffenen Farben im CYMK"=Farbraum zu definieren,
+ist es sinnvoll, eine Alternativversion der betroffenen Farben im CMYK"=Farbraum zu definieren,
 die gut aussieht.
 Beispiele dafür gibt es in der Datei \printfilepathquoted{./preambel/ColorSettings.tex}.
 Vorzugsweise sollten aber die KIT-Corporate-Identity-Farben verwendet werden,

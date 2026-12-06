@@ -5,7 +5,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 Sollte bei der Kompilierung der Vorlage die \index{Kompilierfehler!TeX capacity exceeded}\index{Fehler!TeX capacity exceeded}Fehler-Meldung \enquote{\texttt{TeX capacity exceeded}} auftreten,
-bedeutet dies, dass die von der \LaTeX-Distribution vorgesehene Arbeitsspeicherkapazität
+bedeutet dies, dass die von der LaTeX"=Distribution vorgesehene Arbeitsspeicherkapazität
 nicht ausreicht, um die Datenmenge zu verarbeiten.
 Wenn im Code kein Fehler vorliegt (\zB eine vergessene Klammer,
 die ebenfalls für eine solche Fehlermeldung sorgen kann),
@@ -16,11 +16,11 @@ Zum einen kann man bei jedem Aufruf von \texttt{xelatex}\index{xelatex} die Opti
 \zB \printkeyword{-main-memory=500000000}, \printkeyword{-extra-mem-top=500000000}, \printkeyword{-extra-mem-bot=500000000} und ggf. weitere setzen.
 Zum anderen kann man diese Einstellungen ein für alle Male direkt bei den LaTeX-Distributionen setzen.
 
-Unter TeXLive\index{TeXLive} kann die Einstellung in der Datei
+Unter TeX Live\index{TeX Live} kann die Einstellung in der Datei
 \printfilepathquoted{/Pfad-zur-TeXLive/texmf.cnf} vorgenommen werden.
 Der Aufruf erfolgt am besten, indem man im Terminal den Befehl \printkeyword{kpsewhich -a texmf.cnf} eintippt.
 In der Datei kann dann beispielsweise folgendes gesetzt werden:
-\begin{latex}[caption={[Einstellungen zur erweiterten Speichernutzung]Einstellungen zur erweiterten Speichernutzung in der Datei \printfilepathquoted{texmf.cnf} bei TeXLive bzw. \printfilepathquoted{xelatex.ini} bei MiKTeX},label={lst:Speichererweiterung}]
+\begin{latex}[caption={[Einstellungen zur erweiterten Speichernutzung]Einstellungen zur erweiterten Speichernutzung in der Datei \printfilepathquoted{texmf.cnf} bei TeX Live bzw. \printfilepathquoted{xelatex.ini} bei MiKTeX},label={lst:Speichererweiterung}]
 main_memory=5000000
 extra_mem_top=5000000
 extra_mem_bot=5000000

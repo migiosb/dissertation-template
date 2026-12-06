@@ -7,19 +7,19 @@ Grundsätzlich gilt alles, was in \parencites{ams1999a}{ams1999b} steht.
 Um eine einheitliche Typografie von
 \index{Skalare}Skalaren, \index{Vektoren}Vektoren, \index{Matrizen}Matrizen,
 \index{Zufallsvariablen}Zufallsvariablen \etc zu vereinfachen, ist in der Datei
-\printfilepathquoted{preambel/Math.tex} eine Menge Kurzkommandos definiert.
-In diese Datei einfach mal reinschauen, welche Kurzkommandos es gibt.
+\printfilepathquoted{./preambel/Math.tex} eine Menge Kurzkommandos definiert.
+Man sollte reinschauen, um zu sehen, welche Kurzkommandos es gibt.
 
 Grundsätzlich empfiehlt es sich, eigene Mathe-Makros zu definieren und durchgehend zu verwenden.
 Damit kann man bei Bedarf die Formatierung der Variablen an einer einzigen Stelle anpassen,
-ohne den gesamten Code des Arbeit durchgehen zu müssen.
+ohne den gesamten Code der Arbeit durchgehen zu müssen.
 
 Die Einbettung der Formeln geschieht mit der \printkeyword{equation}"=Umgebung.
 Da die Formeln normalerweise keine eigenständigen Absätze darstellen,
 sollen zwischen dem Fließtext und der Formeldefinition keine leeren Zeilen stehen,
-da \LaTeX{} diese als Absätze behandelt und unnötigerweise zusätzliche vertikale Abstände hinzufügt.
+da LaTeX diese als Absätze behandelt und unnötigerweise zusätzliche vertikale Abstände hinzufügt.
 
-Auch sollte man darauf achten, dass zwischen einer Zahl und der physikalischen Einheit ein umbruchgeschütztes Leerzeichen verwendet wird.
+Auch sollte man darauf achten, dass zwischen einer Zahl und der zugehörigen physikalischen Einheit ein umbruchgeschütztes Leerzeichen verwendet wird.
 Allerdings sollte statt dem üblichen (dehnbaren) umbruchgeschützen Wortzwischenraum, 
 welches mit einer Tilde erzeugt wird, ein schmälerer Abstand verwendet werden.
 Dieser wird mit \verb+\,+  erzeugt und beträgt standardmäßig 0,1667\,em. % Dies geht so:
@@ -29,7 +29,7 @@ Dieser wird mit \verb+\,+  erzeugt und beträgt standardmäßig 0,1667\,em. % Di
 %\end{inlinelatex}
 
 Auf zwei besondere Kommandos wird näher eingegangen,
-weil dies in \LaTeX{} häufig falsch gemacht wird.
+weil dies in LaTeX häufig falsch gemacht wird.
 \begin{itemize}
   \item Für die Matrixtransponierte gibt es das Kommando \verb#\Tr#, also
 	\verb#$A^{\Tr}$# liefert $A^{\Tr}$	

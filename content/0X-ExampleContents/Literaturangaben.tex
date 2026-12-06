@@ -8,27 +8,27 @@ Die Vorlage ermöglicht es, neben dem Haupt"=Literaturverzeichnis
 jeweils separat durchnummerierte Listen eigener Publikationen und Patente
 sowie der betreuten studentischen Arbeiten zu erstellen.
 Standardmäßig werden alle Literaturangaben aus der Hauptliteraturdatenbank
-\printfilepathquoted{bib/Diss.bib} extrahiert.
+\printfilepathquoted{./bib/Diss.bib} extrahiert.
 
 Falls ein davon abweichender Pfad verwendet werden soll oder zusätzliche Literaturdatenbanken
 eingebunden werden sollen, können diese in der Datei
-\printfilepathquoted{preambel/AllePfade.tex} mit %dem Befehl
+\printfilepathquoted{./preambel/AllePfade.tex} mit %dem Befehl
 \lstinline|\addbibresource{...}|
 festgelegt werden.
 
 Falls erwünscht, können jeweils eigene, speziell dafür angelegte Datenbanken 
 für die einzelnen Auflistungen verwendet werden.
-Die geschieht durch die Anpassung der Definitionen von
+Dies geschieht durch die Anpassung der Definitionen von
 \printkeyword{bibpathOwnPatents},
 \printkeyword{bibpathOwnPublications} und
 \printkeyword{bibpathStudentTheses}.
 %in der Datei
-%\printfilepathquoted{preambel/AllePfade.tex}
+%\printfilepathquoted{./preambel/AllePfade.tex}
 %für die einzelnen Auflistungen .
 
 Die Einbindung der Literaturverzeichnisse in das Manuskript erfolgt in der Datei
-\printfilepathquoted{content/Inhalt-BackMatter.tex}.
-Die Zusatz"=Literaturverzeichnisse werden separat erstellt und sind vom Haupt"=Literaturverzeichnis unabhängig.
+\printfilepathquoted{./content/Inhalt-BackMatter.tex}.
+Die drei Zusatz"=Literaturverzeichnisse werden separat erstellt und sind vom Haupt"=Literaturverzeichnis unabhängig.
 Dazu werden in den entsprechenden Abschnitten der Datei,
 welche jeweils mit Hilfe der \printkeyword{refsection}"=Umgebung abgegrenzt sind,
 die kompletten Inhalte der jeweiligen Literaturdatenbank unsichtbar referenziert.

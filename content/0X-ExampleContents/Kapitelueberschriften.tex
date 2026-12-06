@@ -6,7 +6,7 @@
          Wichtiges zu Umbrüchen bei Überschriften
          (und ein Beispiel \newline für eine lange Überschrift,
          welche \newline für das Inhaltsverzeichnis und 
-         \newline die Kolumnentiteln zu lang ist)%
+         \newline die Kolumnentitel zu lang ist)%
 				}%
 \index{Zeilenumbruch}\index{Titel}\index{Ueberschrift@Überschrift}\index{PDF!Lesezeichen}%
 \label{sec:Titles}
@@ -38,13 +38,13 @@ was normalerweise nicht erwünscht ist.
 Abhilfe schafft der folgende Trick:
 man schließt den letzten, umzubrechenden Teil der Kurzversion des Titels in eine \verb+\mbox{}+.
 Der Text, der in eine \verb+\mbox{}+ eingeschlossen wird, darf nicht umbrochen werden.
-Im Kolumnentiteln und in den PDF"=Lesezeichen hat dies keine besondere Wirkung;
-im Inhaltsverzeichnis führt dies jedoch dazu, dass \LaTeX{} den Zeilenumbruch vor der \verb+\mbox{}+ einfügt.
+In Kolumnentiteln und in den PDF"=Lesezeichen hat dies keine besondere Wirkung;
+im Inhaltsverzeichnis führt dies jedoch dazu, dass LaTeX den Zeilenumbruch vor der \verb+\mbox{}+ einfügt.
 Ein entsprechendes Beispiel stellt die Überschrift dieses Abschnitts dar.
 Dasselbe gilt für die ungünstig umbrochenen Wörter
-(so empfiehlt der KSP Verlag darauf zu achten, dass keine seitenübergreifenden Wort-Trennungen und mehr als 4 nacheinanderfolgenden Zeilen mit Worttrennung am Ende der Zeile entstehen).
+(so empfiehlt der KSP Verlag darauf zu achten, dass keine seitenübergreifenden Wort-Trennungen und mehr als vier aufeinanderfolgenden Zeilen mit Worttrennung am Ende der Zeile entstehen).
 Weiteren Spielraum gibt das umbruchgeschützte Leerzeichen (eingefügt mit einer Tilde),
 der Parameter \printkeyword{emergencystretch}, welcher global die maximal mögliche Dehnung des Zwischenraums zwischen den einzelnen Wörtern steuert,
-sowie zusätzliche Steuermöglichkeiten der Silbertrennung, die auf Wikibooks%
+sowie zusätzliche Steuermöglichkeiten der Silbentrennung, die auf Wikibooks%
 \footnote{\url{https://de.wikibooks.org/wiki/LaTeX-W%C3%B6rterbuch:_Silbentrennung}}
 beschrieben sind.

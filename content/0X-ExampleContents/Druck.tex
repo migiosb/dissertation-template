@@ -10,10 +10,10 @@ Insbesondere sollten mit der temporären Umstellung des Schalters
 \printkeyword{showFrame} auf \printkeyword{true}
 die Satzspiegel"=Ränder testweise angezeigt werden und so kontrolliert werden,
 ob nichts hinausragt und ob Tabellen und Bilder die komplett verfügbare Breite ausfüllen.
-Besonders sollte man dabei auch auf die Overfullbox- und Underfullbox"=Warnungen achten und diese beheben.
-Eine Overfullbox"=Warnung tritt dann auf, wenn ein Objekt (Text, Bild, Tabelle)
+Besonders sollte man dabei auch auf die \printkeyword{Overfull \bs hbox} und \printkeyword{Underfull \bs hbox} Warnungen achten und diese beheben.
+Eine \printkeyword{Overfull \bs hbox} Warnung tritt dann auf, wenn ein Objekt (Text, Bild, Tabelle)
 über den dafür vorgesehenen Bereich (normalerweise über den Satzspiegelrand) hinausragt.
-Eine Underfullbox"=Warnung tritt auf, wenn durch fehlende Möglichkeit der Zeilenumbrüche der Text zu stark gedehnt werden müsste und die Wortzwischenräume zu groß sind.
+Eine \printkeyword{Underfull \bs hbox} Warnung tritt auf, wenn durch fehlende Möglichkeit der Zeilenumbrüche der Text zu stark gedehnt werden müsste und die Wortzwischenräume zu groß sind.
 Hierzu sollte man insbesondere auch Hinweise zur Silbentrennung aus
 \cref{sec:Hyphenation,sec:Titles} beachten.
 Danach sollte der Schalter \printkeyword{showFrame} wieder auf \printkeyword{false} umgestellt werden.
@@ -43,7 +43,7 @@ Mit der Einstellung
 eine Farbkonvertierung aller Farben in den CMYK-Farbraum für den Offset-Druck vorgenommen werden.
 So kann man die Farbgebung der Druckversion begutachten und sicherstellen, dass alle Farben beim Druck gut aussehen.%
 \footnote{Da manche RGB-Farben bei der Konvertierung in den CMYK-Farbraum blass aussehen,
-ist es sinnvoll, eine Alternativversion der Farben im CYMK-Farbraum zu definieren,
+ist es sinnvoll, eine Alternativversion der Farben im CMYK-Farbraum zu definieren,
 die gut aussieht.
 Beispiele dafür gibt es in der Datei \printfilepathquoted{./preambel/ColorSettings.tex}.
 Vorzugsweise sollten aber die KIT-Corporate-Identity-Farben verwendet werden,
@@ -51,10 +51,10 @@ welche in der Datei \printfilepathquoted{KAcolors.sty} definiert sind.
 Für diese Farben wurde sowohl eine RGB- als auch eine CMYK-Definition erstellt.}
 
 
-Auch gibt es zwei Sachen, die in der Datei 
+Auch gibt es zwei Dinge, die in der Datei 
 \printfilepathquoted{./preambel/AlleAngaben.tex}
 geändert werden müssen.
-Zum einem ist der Status der Dissertation von \enquote{vorgelegt} auf \enquote{genehmigt} zu ändern
+Zum einen ist der Status der Dissertation von \enquote{vorgelegt} auf \enquote{genehmigt} zu ändern
 (dies geschieht durch die Umstellung des Schalters
 \printkeyword{statusApproved}
 von \printkeyword{false} auf \printkeyword{true}).

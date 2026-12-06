@@ -24,7 +24,7 @@ das Definitionen von \index{Fachbegriff!Definition}Fachtermini oder
 \index{Akronyme}%
 \label{sec:Akronyme}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Zur Erzeugung des Abkürzungsverzeichnises und des Glossars wird intern das
+Zur Erzeugung des Abkürzungsverzeichnisses und des Glossars wird intern das
 \pkg{glossaries}-\gls{gls:pkg} verwendet \cite{talbot2014}.
 Zudem wurden in der Vorlage einige Makros definiert, welche die Erfassung der Begriffe erleichtern sollen.
 %
@@ -44,8 +44,8 @@ Als Konvention wird der Marke eines Akronyms \printkeyword{ac:} als Präfix vora
 \newacronym{ac:MSA}{MSA}{mein schönes Akronym}
 \end{latex}
 
-Optional können Pluralformen, sowie Genitiv-, Dativ- und Akkusativ-Formen 
-der Abkürzung und des eigentlichen Begriffs angegeben werden,
+Optional können Pluralformen sowie Genitiv-, Dativ- und Akkusativ-Formen 
+der Abkürzung und des eigentlichen Begriffs jeweils als \lstinline|key={value}| Paare angegeben werden,
 sofern sie im Manuskript verwendet werden sollen und sich von der Grundform unterscheiden.
 Außerdem kann mit dem Schlüsselwort \printkeyword{description}
 eine abweichende Version der Langform für die Verwendung im Abkürzungsverzeichnis definiert werden:
@@ -53,7 +53,7 @@ eine abweichende Version der Langform für die Verwendung im Abkürzungsverzeich
 \begin{latex}[caption={Definition einer Abkürzung mit Zusatzangaben},label={lst:AdvancedAcronymEntry}]
 \newacronym[shortgenitive={MSAs},%
             genitive={meines schönen Akronyms},%
-            %shortdative={MSA},% <- entspriht der Hauptform 
+            %shortdative={MSA},% <- entspricht der Hauptform 
             %            % ==> keine Zusatzdefinition nötig!
             dative={meinem schönen Akronym},%
             %shortaccusative={MSA},%
@@ -72,7 +72,7 @@ eine abweichende Version der Langform für die Verwendung im Abkürzungsverzeich
 \end{latex}
 
 Im Text des Dokumentes werden die Einträge durch den Befehl \lstinline|\ac{<Marke>}| verwendet.
-Bei der erstmaliger Verwendung wird die Langform gedruckt, gefolgt von der Abkürzung, welche in Klammern gesetzt wird.
+Bei der erstmaligen Verwendung wird die Langform gedruckt, gefolgt von der Abkürzung, welche in Klammern gesetzt wird.
 Beim zweiten Vorkommen wird nur noch die Abkürzung gedruckt.
 Zusätzlich definiert die Vorlage die Befehle
 \lstinline|\acgen{...}|, \lstinline|\acdat{...}| und \lstinline|\acacc{...}|, sowie
@@ -87,19 +87,20 @@ Mit den Befehlen
 und ihren Abwandlungen sowie den Shortcuts
 \lstinline|\acs{...}|, \lstinline|\acl{...}|, \lstinline|\acf{...}|,
 kann jeweils nur die Abkürzung, nur die Langform oder beides explizit angefordert werden.
-Allerdings wird eine solche Verwendung ggf. nicht als \enquote{erstmalige Verwendung} zählen.
+Allerdings zählt ein solcher expliziter Aufruf ggf. nicht als die \enquote{erstmalige Verwendung} der Abkürzung.
 
 Damit resultiert der folgende Quellcode
 \begin{latex}[caption={Verwendung von Abkürzungen},label={lst:AcronymUsage}]
     \Acf{ac:MSA} ist ein Beispiel für die Verwendung
     einer Abkürzung am Anfang des Satzes. Man beachte,
-    dass der Aufruf der Marke mit dem Makro
+    dass der erste Aufruf der Marke mit dem Makro
     \lstinline|\acf{...}| bzw. \lstinline|\Acf{...}|
     nicht als die erste Erwähnung im Text zählt.
-    Bei der ersten Nennung \acgen{ac:MSA} unter
-    Verwendung der Makros \lc{ac}, \lc{acgen} \oae
-    erscheint die Langform, gefolgt von der Kurzform.
-    Bei der zweiten Nennung \acgen{ac:MSA}
+    Bei Verwendung der Makros \lc{ac}, \lc{acgen} \oae
+    bei einer weiteren Nennung \acgen{ac:MSA}
+    zählt dies als erste Nennung und es erscheint die 
+    Langform, gefolgt von der Kurzform.
+    Bei einer weiteren Nennung \acgen{ac:MSA}
     erscheint nur noch die Kurzform \ac{ac:MSA}.
 \end{latex}
 %
@@ -108,13 +109,14 @@ in der folgenden Ausgabe:
 \begin{quote}
     \Acf{ac:MSA} ist ein Beispiel für die Verwendung
     einer Abkürzung am Anfang des Satzes. Man beachte,
-    dass der Aufruf der Marke mit dem Makro
+    dass der erste Aufruf der Marke mit dem Makro
     \lstinline|\acf{...}| bzw. \lstinline|\Acf{...}|
     nicht als die erste Erwähnung im Text zählt.
-    Bei der ersten Nennung \acgen{ac:MSA} unter
-    Verwendung der Makros \lc{ac}, \lc{acgen} \oae
-    erscheint die Langform, gefolgt von der Kurzform.
-    Bei der zweiten Nennung \acgen{ac:MSA}
+    Bei Verwendung der Makros \lc{ac}, \lc{acgen} \oae
+    bei einer weiteren Nennung \acgen{ac:MSA}
+    zählt dies als erste Nennung und es erscheint die 
+    Langform, gefolgt von der Kurzform.
+    Bei einer weiteren Nennung \acgen{ac:MSA}
     erscheint nur noch die Kurzform \ac{ac:MSA}.
 \end{quote}
 
@@ -136,7 +138,7 @@ In diesem können Definitionen von \index{Fachbegriff!Definition}Fachtermini ode
 Der wesentliche Unterschied zwischen einer Abkürzung und einem allgemeinen Glossar-Eintrag ist,
 dass bei Abkürzungen bei erstmaliger Verwendung die Abkürzung gedruckt und die Langform in Klammer dahinter gesetzt wird.
 Bei allgemeinen Glossar-Einträgen wird normalerweise nur der Name gesetzt.
-Durch eine Option des \pkg{glossaries}-\glsgen{gls:pkg} kann man sicher stellen,
+Durch eine Option des \pkg{glossaries}-\glsgen{gls:pkg} kann man sicherstellen,
 dass alle Glossar-Einträge auf das Glossar am Ende des Manuskripts verlinkt werden.
 Standardmäßig ist diese Option jedoch deaktiviert.
 
@@ -175,7 +177,7 @@ sowie
 \lstinline|\glsplgen{...}|, \lstinline|\glspldat{...}| und \lstinline|\glsplacc{...}|,
 die jeweils die Genitiv-, Dativ- und Akkusativ-Form drucken.
 So kann beispielsweise durch die Verwendung des Befehls 
-\lstinline|\glsgen{gls:Glossar}| eine Erwähnung des oben definierten \enquote{Glossar}-Eintages
+\lstinline|\glsgen{gls:Glossar}| eine Erwähnung des oben definierten \enquote{Glossar}-Eintrages
 in der Genitiv-Form bewirkt werden, also eine Erwähnung des \glsgen{gls:Glossar}.
 
 Mit dem Befehl \lstinline|\glsadd{...}| gibt es zusätzlich die Möglichkeit,
@@ -190,7 +192,7 @@ Diese können wie folgt definiert werden:
       plural={Untereinträge},pluraldative={Untereinträgen}]%
      {gls:Untereintrag}{gls:Glossar}{Untereintrag}{ein untergeordneter Eintrag im Glossar}
 \end{latex}
-Eine Untereintrag-Definition hat vier obligatorische Argumente, nämlich
+Eine Untereintragsdefinition hat vier obligatorische Argumente, nämlich
 \begin{itemize*}
 \item die Marke,
 \item die Marke des übergeordneten Eintrags,
@@ -255,11 +257,11 @@ Es passiert in der Datei \printfilepathquoted{./content/Inhalt-FrontMatter.tex}.
 Bei Bedarf lässt sich diese Einbindung auch an eine geeignete Stelle in den Backmatter verschieben.
 
 Zum einfachen Ein- \bzw Ausblenden der beiden Symbolverzeichnisse
-gibt es in der Datei \printfilepathquoted{preambel/AlleSchalter.tex}
+gibt es in der Datei \printfilepathquoted{./preambel/AlleSchalter.tex}
 die beiden Schalter
 \begin{itemize*}
-\item \printkeyword{showNotation} für den manuell erstelle Notationübersicht
-\item \printkeyword{showListOfSymbols} für das automatisch erstelltes Symbolverzeichnis.
+\item \printkeyword{showNotation} für die manuell erstelle Notationübersicht
+\item \printkeyword{showListOfSymbols} für das automatisch erstellte Symbolverzeichnis.
 \end{itemize*}
 
 

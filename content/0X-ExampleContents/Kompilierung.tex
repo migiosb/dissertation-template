@@ -3,19 +3,19 @@
 \label{sec:Voraussetzungen}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-Um diese Vorlage nutzen zu können, benötigt man eine \LaTeX-Distribution (\zB{} \printswname{TeXLive}\index{TeXLive}\footnote{\url{https://tug.org/texlive/acquire.html}} oder \printswname{MiKTeX}\index{MiKTeX}\footnote{\url{http://www.miktex.org/}}).
+Um diese Vorlage nutzen zu können, benötigt man eine LaTeX-Distribution (\zB{} \printswname{TeX Live}\index{TeX Live}\footnote{\url{https://tug.org/texlive/acquire.html}} oder \printswname{MiKTeX}\index{MiKTeX}\footnote{\url{http://www.miktex.org/}}).
 Sofern man nicht die riesengroße Komplettinstallation wählt, wird beim ersten Kompilieren eine Internet"=Verbindung benötigt, um Zusatz"=\glspl{gls:pkg} dynamisch nachladen zu können.
 Zur Erstellung des Glossars und des Abkürzungsverzeichnisses wird zusätzlich Perl benötigt.
-Bei den Linux-Distributionen und in TeXLive ist Perl automatisch mit dabei.
-Bei Nutzung von MiKTeX unter Windows müsste hierzu zusätzlich beispielsweise \printswname{ActivePerl}\footnote{\url{https://www.activestate.com/products/activeperl/}}
+Bei den Linux-Distributionen und in TeX Live ist Perl automatisch mit dabei.
+Bei der Nutzung von MiKTeX unter Windows müsste hierzu zusätzlich beispielsweise \printswname{ActivePerl}\footnote{\url{https://www.activestate.com/products/activeperl/}}
 oder \printswname{StrawberryPerl}\footnote{\url{http://strawberryperl.com/}} installiert werden.
 
-Da seit 2025 \printswname{xindy}\index{xindy} unter \printswname{MiKTeX}\index{MiKTeX} fehlerhaft zu sein scheint, ist aktuell Verwendung von \printswname{TeXLive}\index{TeXLive} zu empfehlen.
+Da seit 2025 \printswname{xindy}\index{xindy} unter \printswname{MiKTeX}\index{MiKTeX} fehlerhaft zu sein scheint, ist aktuell die Verwendung von \printswname{TeX Live}\index{TeXLive} zu empfehlen.
 %s. https://tex.stackexchange.com/questions/757345/how-to-restore-xindy-supposedly-corrupted-by-recent-miktex-updates
 
-Zur bequemen Bearbeitung und Kompilierung der \LaTeX"=Quellcode"=Dateien empfiehlt sich die Verwendung einer guten \index{IDE}\acgen{ac:IDE} in Kombination mit einem geeigneten, sprich SyncTeX"=fähigen, PDF"=Betrachter.
+Zur bequemen Bearbeitung und Kompilierung der LaTeX"=Quellcode"=Dateien empfiehlt sich die Verwendung einer guten \index{IDE}\acgen{ac:IDE} in Kombination mit einem geeigneten, sprich SyncTeX"=fähigen, PDF"=Betrachter.
 Manche Entwicklungsumgebungen bieten eine integrierte PDF"=Vorschau, welche Vor- und Nachteile haben kann.
-Ein wichtiges Kriterium bei der Wahl der Entwicklungsumgebung ist die Möglichkeit, zwischen den einzelnen Stellen im Quellcode und im PDF hin und her springen zu können.
+Ein wichtiges Kriterium bei der Wahl der Entwicklungsumgebung ist die Möglichkeit, zwischen den entsprechenden Stellen im Quellcode und im PDF bequem springen zu können.
 Unter Windows war lange Zeit \textbf{TeXnicCenter}\footnote{\url{http://www.texniccenter.org/}} in Kombination mit \printswname{SumatraPDF}\footnote{\url{https://www.sumatrapdfreader.org}} eine gute Wahl gewesen.
 Mittlerweile tendieren die meisten dazu, \printswname{TeXstudio}\footnote{\url{https://www.texstudio.org/}} zu verwenden.
 Dieses bietet eine eingebaute PDF"=Vorschau und viele nützliche Features und ist sowohl unter Windows als auch unter Linux verfügbar.
@@ -24,7 +24,7 @@ Dieses bietet eine eingebaute PDF"=Vorschau und viele nützliche Features und is
 \subsection{MiKTeX-Einstellungen}
 \label{sec:MiKTeX}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Sofern \printswname{MiKTeX}\index{MiKTeX} als \LaTeX"=Distribution verwendet wird, sollte man darauf achten, dass bei Bedarf Zusatzpakete vom Internet dynamisch nachgeladen werden können.
+Sofern \printswname{MiKTeX}\index{MiKTeX} als LaTeX"=Distribution verwendet wird, sollte man darauf achten, dass bei Bedarf Zusatzpakete vom Internet dynamisch nachgeladen werden können.
 Sofern diese Option nicht bei der Installation gesetzt worden ist, kann sie nachträglich in der MiKTeX-Console aktiviert werden.
 Zu finden ist diese im Startmenü unter \enquote{MiKTeX}, \enquote{MiKTeX Console (Admin)}.
 Unter \enquote{Settings} findet sich ein Reiter \enquote{General}, wo im Bereich \enquote{Package installation} entweder die Option \enquote{Always install missing packages on the fly} oder \enquote{Ask me} ausgewählt werden soll.
@@ -44,10 +44,10 @@ So vermeidet man beim automatischen Nachladen weiterer \glspl{gls:pkg} aus dem \
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{TeXLive-Einstellungen}
+\subsection{TeX Live-Einstellungen}
 \label{sec:TeXLive}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Bei Verwendung von TeXLive\index{TeXLive} unter Linux muss darauf geachtet werden, dass alle notwendigen Linux-\glspl{gls:pkg} installiert sind.
+Bei Verwendung von TeX Live\index{TeXLive} unter Linux muss darauf geachtet werden, dass alle notwendigen Linux-\glspl{gls:pkg} installiert sind.
 Unter Ubuntu 17.04 sollte es funktionieren, wenn folgende Linux-\glspl{gls:pkg} installiert wurden:
 \begin{itemize*}
 	\item \printkeyword{texlive}
@@ -59,7 +59,7 @@ Unter Ubuntu 17.04 sollte es funktionieren, wenn folgende Linux-\glspl{gls:pkg} 
 	\item \printkeyword{xindy}\index{xindy}
 	\item \printkeyword{texmaker}
 \end{itemize*}
-Texmaker ist eine \ac{ac:IDE} für \LaTeX, die aber vermutlich über Dependencies schon einige Pakete mitbringt.
+Texmaker ist eine \ac{ac:IDE} für LaTeX, die aber vermutlich über Dependencies schon einige Pakete mitbringt.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

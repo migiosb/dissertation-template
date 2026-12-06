@@ -14,7 +14,7 @@ Grundlegender Unterschied bei der Einbindung \enquote{regulärer} Bilder
 und \gls{gls:tikz}-Bilder ist, dass Binärformatgrafiken mit
 \lc{includegraphics\{...\}} eingebunden werden,
 während \gls{gls:tikz}-Grafiken mit \lc{input\{...\}}
-eingebunden und von \printkeyword{latex} mitkompiliert werden.
+eingebunden und von LaTeX mitkompiliert werden.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -22,8 +22,8 @@ eingebunden und von \printkeyword{latex} mitkompiliert werden.
 \label{sec:Floats}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-Üblicherweise werden Bilder, Tabellen und Codelistings in Fließumgebungen (floats) gesetzt,
-damit \LaTeX\ sie frei im Text herumbewegen und dadurch geschickt positionieren kann.
+Üblicherweise werden Bilder, Tabellen und Codelistings in Gleitumgebungen (floats) gesetzt,
+damit LaTeX sie frei im Text verschieben und dadurch geschickt positionieren kann.
 Bei Bildern heißt die entsprechende Float-Umgebung \printkeyword{figure}, 
 bei Tabellen \printkeyword{table}, bei Codelistings \printkeyword{lstlisting}.
 Die Positionierung kann durch Angabe von Buchstaben
@@ -38,14 +38,14 @@ von Frank Mittelbach
 \href{https://tex.stackexchange.com/questions/39017/how-to-influence-the-position-of-float-environments-like-figure-and-table-in-lat/39020#39020}{auf stackexchange.com}.%
 \footnote{\url{https://tex.stackexchange.com/questions/39017/how-to-influence-the-position-of-float-environments-like-figure-and-table-in-lat/39020#39020}}
 
-So versucht \LaTeX{} bei angegebener \printkeyword{t}- oder \printkeyword{b}-Option,
+So versucht LaTeX bei angegebener \printkeyword{t}- oder \printkeyword{b}-Option,
 das Bild \bzw die Tabelle am oberen oder unteren Rand der Seite zu platzieren,
 wodurch es passieren kann, dass der Absatz durch die Abbildung \etc
 mitten in einem Satz aufgetrennt wird, was im professionellen Buchdruck unerwünscht ist.
 Auch bei Einbindung von Floats
 %mitten in einem Textabsatz
 mit Hilfe der \printkeyword{h}-Option
-platziert \LaTeX{} diese nicht unbedingt direkt an der Stelle der Einbindung im Quellcode.
+platziert LaTeX diese nicht unbedingt direkt an der Stelle der Einbindung im Quellcode.
 %sondern zwischen zwei Zeilen in der Nähe der Einbindungsstelle, wobei auf Einhaltung
 %möglichst gleichmäßiger Wortabstände im Absatz geachtet wird.
 %Somit kann es dabei ebenfalls zu einer unerwünschten Auftrennung des Textes
@@ -55,11 +55,11 @@ platziert \LaTeX{} diese nicht unbedingt direkt an der Stelle der Einbindung im 
 %in einem eigenen Absatz zwischen zwei Textabsätzen kann es zum unerwünschten Verhalten kommen.
 %Wenn der verbleibende Platz die Platzierung eines Floats an der erwünschten Stelle nicht erlaubt,
 %kann es schnell passieren, dass das betroffene Float auf die nächste Seite verschoben werden muss.
-%Dabei wandelt \LaTeX{} die \printkeyword{h}-Option oft eigenwillig in die \printkeyword{ht}-Option um
+%Dabei wandelt LaTeX die \printkeyword{h}-Option oft eigenwillig in die \printkeyword{ht}-Option um
 %und verschiebt das Bild an den oberen Rand der Seite,
 %%(beim Kompilieren des Quellcodes erhält man hierzu Feedback in Form einer Warnung), 
 %wobei die oben beschriebene unerwünschte Auftrennung des Textes mitten in einem Satz entstehen kann.
-%Muss ein Float soweit verschoben werden, dass das nächste Float von \LaTeX{} mitangefasst werden müsste, 
+%Muss ein Float soweit verschoben werden, dass das nächste Float von LaTeX mitangefasst werden müsste, 
 %wird das betroffene Float und alle Folgefloats unerwünschterweise ans Ende des Kapitels verschoben
 %(genauer gesagt, an die Stelle, wo die nächste \lstinline|\clearpage|-Anweisung kommt).
 
@@ -73,7 +73,7 @@ Wenn der verbleibende Platz die Platzierung eines Floats an der erwünschten Ste
 wird dieses auf die nächste Seite verschoben. Dasselbe gilt für den nachfolgenden Inhalt.
 Als Nebenwirkung können dabei auf der vorhergehenden Seite riesige leere Flächen entstehen.
 Falls solche Nebeneffekte auftreten, müssen die betroffenen Bilder- und Tabellendefinitionen
-manuell im Quellcode solange zwischen den Absätzen herumgeschoben werden,
+manuell im Quellcode solange zwischen den Absätzen verschoben werden,
 bis eine optisch annehmbare Platzierung erreicht wird.
 Dafür empfiehlt es sich, die einzelnen Bild- und Tabellendefinitionen in Extra-Dateien auszulagern,
 so dass nur noch jeweils eine einzige Zeile mit der \lc{input\{...\}}-Anweisung herumgeschoben werden muss.
@@ -237,10 +237,10 @@ Vorzugsweise sollten für die Grafiken die KIT-Corporate-Identity-Farben verwend
 die sowohl eine RGB"=Definition für die Darstellung online,
 als auch eine CMYK"=Definition für den Offset-Druck haben.%
 \footnote{Bei Erstellung der Manuskriptversionen
-für die Online-Veröffentlichung \bzw für den Offset-Druck
+für die Online"=Veröffentlichung \bzw für den Offset-Druck
 ist auf die korrekte Einstellung der Option \printkeyword{useCMYKcolors}
-in der Datei \printfilepathquoted{preambel/AlleSchalter.tex} zu achten
-(\printkeyword{false} für die Online-Veröffentlichung und \printkeyword{true} für den Druck!}
+in der Datei \printfilepathquoted{./preambel/AlleSchalter.tex} zu achten
+(\printkeyword{false} für die Online"=Veröffentlichung und \printkeyword{true} für den Druck!}
 
 \begin{figure}[H]%
 	\centering%
@@ -282,7 +282,7 @@ in der Datei \printfilepathquoted{preambel/AlleSchalter.tex} zu achten
 		}%
 	}%
 	\hfill%
-	\subfloat[Transienter Merkmalsraum (Nach Whitening, z.\,B. durch \gls{ac:PCA} inkl. Normalisierung)]{%
+	\subfloat[Transienter Merkmalsraum][Transienter Merkmalsraum (Nach Whitening, z.\,B. durch \gls{ac:PCA} inkl. Normalisierung)]{%
 		\label{fig:ica-2}%
 		\tikzsetnextfilename{ica-2}%
 		\resizebox{0.45\textwidth}{!}{%
@@ -297,7 +297,7 @@ in der Datei \printfilepathquoted{preambel/AlleSchalter.tex} zu achten
 			\input{./figures-src/ica-3.tex}%
 		}%
 }%
-\caption{Diagramme mit TikZ direkt in LaTeX (hier: Die Schritte der \enquote{Independent component analysis})}%
+\caption[Diagramme mit TikZ direkt in LaTeX]{Diagramme mit TikZ direkt in LaTeX (hier: Die Schritte der \enquote{Independent component analysis})}%
 \label{fig:ica}%
 \end{figure}
 
@@ -317,6 +317,6 @@ in der Datei \printfilepathquoted{preambel/AlleSchalter.tex} zu achten
 			\input{./figures-src/pca-2.tex}%
 		}%
 	}%
-	\caption{Aufwändiges Diagramm mit TikZ (hier: Probleme der \enquote{Principal component analysis})}%
+	\caption[Aufwändiges Diagramm mit TikZ]{Aufwändiges Diagramm mit TikZ (hier: Probleme der \enquote{Principal component analysis})}%
 	\label{fig:pca}%
 \end{figure}
