@@ -19,11 +19,11 @@
 %%%%           Deckblatt            %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showCoverPage}%
-%% define an (invisible) numbering for the cover page
-%% that is different from those used in the document
+%% define an (invisible) page numbering scheme for the cover page
+%% that differsent from those used in the document
 %% (i.e. Roman and Arabic) in order to prevent warnings
 %% due to duplicates in page numbering
-%% ("destinatiion with same identifier (name{page.1})...")
+%% ("destination with same identifier (name{page.1})...")
 \pagenumbering{alph}%
 %% Set a PDF bookmark for the cover page:
 \pdfbookmark[0]{\TransTitlePageName}{cover}%
@@ -61,7 +61,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showEnglishCV}%
 %
-%% Set English as the text language
+%% Set English as the text language for this section
 %% independent on the document language
 \textInEnglish{%
 \input{content/00-FrontMatter/CV-EN.tex}
@@ -76,7 +76,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showAbstractEN}%
 %
-%% Set English as the text language
+%% Set English as the text language for this section
 %% independent on the document language
 \textInEnglish{%
 \input{content/00-FrontMatter/Abstract.tex}
@@ -122,7 +122,7 @@
 %% damit es als Lesezeichen im PDF auftaucht
 \phantomsection
 \pdfbookmark[0]{\protect\contentsname}{toc}
-%% Um günstige Seitenumbrücke zu bewirken,
+%% Um günstige Seitenumbrüche zu bewirken,
 %% kann es sinnvoll sein, die Zeilenabstände
 %% im Inhaltsverzeichnis zu vergrößern.
 %% Dies geht mit dem Makro \linespread{faktor}
@@ -151,7 +151,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showListOfSymbols}%
 \IfDefined{printglossary}{%
-	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
+	\setlength{\LTleft}{0pt}% Einzug entfernen (Vorgabe des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	%printsymbols[style=mylongglossstyle]
 	%\printglossary[type=symbols,style=mylongglossstyle]

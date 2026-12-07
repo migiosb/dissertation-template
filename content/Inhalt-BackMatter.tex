@@ -10,11 +10,11 @@
 %\addtocontents{toc}{\protect\newpage} 
 %
 %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%          Bibliographie         %%%%
-%%% (Achtung! Bibliographie darf im  %%%
-%%%  deutschen nicht in den Anhang!) %%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%               Bibliografie              %%%%
+%%% (Achtung! Bibliografie darf im Deutschen  %%%
+%%%  nicht in den Anhang aufgenommen werden!) %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showBibliography}%
 %% mit BibLaTeX:
 \appto{\bibsetup}{\RaggedRight} %Flattersatz, Silbentrennung zulassen
@@ -28,7 +28,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showOwnPublications}%
 %
-%% Hier eigene Publikationen auflisten (aus der bib-Datei, die in Der Datei
+%% Hier eigene Publikationen auflisten (aus der bib-Datei, die in der Datei
 %% .preambel/AllePfade.tex in \bibpathOwnPublications definiert wird).
 \begin{refsection}[\bibpathOwnPublications]
 \newrefcontext[sorting=ynt]
@@ -42,8 +42,8 @@
 %%  -  entweder nur die benötigten Quellen einzeln mit \nocite{X,Y,Z} aufrufen, z.B.
 %\nocite{GrinbergOhrBeyerer-ITSC2009,TeutschGrinberg-RobustDetectionInWAMI-2016}
 %%
-%%  -  oder alle Quellen auf einmal mit \nocite{*} aufrufen und (sofern keine
-%%     eigenständige, sondern eine gemeinsame Literaturdatenbank verwendet wird)
+%%  -  oder alle Quellen auf einmal mit \nocite{*} aufrufen.
+%%     Wenn eine gemeinsame Literaturdatenbank verwendet wird,
 %%     ein Keyword (z.B. "ownpubl") als Filter verwenden
 \nocite{*}
 %
@@ -81,7 +81,7 @@ Die letzteren können nur im weiteren Sinne als relevant für die vorliegende Ar
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showOwnPatents}%
 %
-%% Hier eigene Patente auflisten (aus der bib-Datei, die in Der Datei
+%% Hier eigene Patente auflisten (aus der bib-Datei, die in der Datei
 %% .preambel/AllePfade.tex in \bibpathOwnPatents definiert wird).
 \begin{refsection}[\bibpathOwnPatents]
 \newrefcontext[sorting=ynt]
@@ -95,8 +95,7 @@ Die letzteren können nur im weiteren Sinne als relevant für die vorliegende Ar
 %%  -  entweder nur die benötigten Quellen einzeln mit \nocite{X,Y,Z} aufrufen, z.B.
 %\nocite{PatentValeoUltraschall2016DE,PatentValeoUltraschall2016WO}
 %%
-%%  -  oder alle Quellen auf einmal mit \nocite{*} aufrufen und (sofern keine
-%%     eigenständige, sondern eine gemeinsame Literaturdatenbank verwendet wird)
+%%     Wenn eine gemeinsame Literaturdatenbank verwendet wird,
 %%     ein Keyword (z.B. "ownpatent") als Filter verwenden
 \nocite{*}
 %
@@ -137,13 +136,14 @@ entstanden in Zusammenarbeit mit...
 %
 %% Aufruf der Quellen ohne Verweis im Text:
 %
-%% entweder nur die benötigten Quellen einzeln mit \nocite{X,Y,Z} aufrufen
+%%     entweder nur die benötigten Quellen einzeln mit \nocite{X,Y,Z} aufrufen
 %\nocite{%
 %Mustermann-2016,
 %Mustermann-2017}
 %
-%% oder alle Quellen auf einmal mit \nocite{*} aufrufen
-%% und ein Keyword (z.B. "supervised") als Filter verwenden
+%%     oder alle Quellen auf einmal mit \nocite{*} aufrufen
+%%     Wenn eine gemeinsame Literaturdatenbank verwendet wird,
+%%     und ein Keyword (z.B. "supervised") als Filter verwenden
 \nocite{*}
 %%
 \defbibnote{SupervThesisPrenote}{%
@@ -213,7 +213,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 \IfDefined{printglossary}{%
 	\cleardoublepage
 	%\phantomsection
-	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
+	\setlength{\LTleft}{0pt}% Einzug entfernen (Vorgabe des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	%\printacronyms
 	%% Falls das Abkürzungsverzeichnis eigene Breiten der Namen-Spalten haben soll:
@@ -230,7 +230,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 \begin{showNomenclature}%
 \IfDefined{printnomenclature}{%
 	\cleardoublepage
-	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
+	\setlength{\LTleft}{0pt}% Einzug entfernen (Vorgabe des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	\printnomenclature
 }%
@@ -243,7 +243,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 \begin{showGlossary}%
 \IfDefined{printglossary}{%
 	\cleardoublepage
-	\setlength{\LTleft}{0pt}% Einzug entfernen (Forderung des KSP-Verlages)
+	\setlength{\LTleft}{0pt}% Einzug entfernen (Vorgabe des KSP-Verlages)
 	%\setlength{\LTleft}{-5pt}% Bei Verwendung von style=long-booktabs
 	%\printglossary
 	%\printglossary[style=super]
@@ -267,6 +267,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 %%%%             Anhang             %%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{showAppendix}
+%\backmatter%
 \cleardoublepage
 \appendix
 % Platziere einen Verweis auf 'Anhang'
@@ -293,7 +294,7 @@ Dieser Abschnitt enthält die während der Promotionszeit betreuten studentische
 	\cleardoublepage
 	\phantomsection
 	\addcontentsline{toc}{chapter}{\indexname}%
-	\setlength{\LTleft}{-5pt}% Einzug entfernen (Forderung des KSP-Verlages)
+	\setlength{\LTleft}{-5pt}% Einzug entfernen (Vorgabe des KSP-Verlages)
 	%\renewcommand{\indexname}{\TransIndexName}%
 	\printindex
 %	\cleardoublepage

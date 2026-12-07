@@ -10,11 +10,11 @@
 % Sie werden auch zu der Liste der Babel-Übersetzungen hinzugefügt
 %Sofern ein gleichbenannter String existiert, wird er umbenannt.
 \newcommand{\addtolanguagecommand}[3]{%
-	% create a command with such name if it does not exist yet
-	% generate a command that prints a warning if the command is used with a language,
-	% for which no translation has been defined
+% Create a command with the specified name if it does not exist yet.
+% Generate a command that issues a warning if it is used
+% in a language for which no translation has been defined.
 	\ifdef{#1}{}{%
-		\DeclareRobustCommand#1{% need robist command if the command will be used in a way that it lands in toc etc.
+		\DeclareRobustCommand#1{% need robust command if the command will be used in a way that it lands in toc etc.
 			\@ifundefined{\string#1\languagename}%
 				{%
 					\GenericError{}{No definition of \string#1 for \languagename. Please define it in the file Translations.tex}{}{}%

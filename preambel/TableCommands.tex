@@ -1,19 +1,21 @@
 %% Kommandos fuer Tabellen. Entnommen aus The LateX Companion, tabsatz.ps und diversen Dokus:
 
 %%% ---| Farben fuer Tabellen |-------------------
-\IfPackageLoaded{xcolor}{
+\RequirePackage{xcolor}
+%\IfPackageLoaded{xcolor}{
    \colorlet{tableheadcolor}{gray!30}
    \colorlet{tablesubheadcolor}{gray!20}
    \colorlet{tableblackheadcolor}{black!100}
    \colorlet{tableoddrowcolor}{gray!10.0}
    \colorlet{tableevenrowcolor}{white}
-}
+%}
 %%% ---------------------------------------------
 
 
 
 %%% ---|Layout der Tabellen |-------------------
 
+\RequirePackage{calc}
 
 % Groesse der Schrift in Tabellen
 \newcommand{\tablefontsize}{\small}
@@ -59,7 +61,7 @@
 % (z.B.) \raggedright geschuetzt werden:
 \newcommand{\PreserveBackslash}[1]{\let\temp=\\#1\let\\=\temp}
 
-%% Forderung des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight
+%% Vorgabe des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight
 %\renewcommand\multirowsetup{\RaggedRight}
 \renewcommand\multirowsetup{\raggedright}
 
@@ -72,7 +74,7 @@
 %\newcolumntype{R}[1]{>{\hsize=#1\hsize\RaggedLeft\arraybackslash}X}%
 %\newcolumntype{C}[1]{>{\hsize=#1\hsize\Centering\arraybackslash}X}%
 %
-%% Forderung des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight etc.
+%% Vorgabe des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight etc.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}} % linksbündig mit Breitenangabe
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % zentriert mit Breitenangabe
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}} % rechtsbündig mit Breitenangabe
@@ -109,14 +111,14 @@
 %     \columncolor[gray]{.8}[6pt][0pt]}l}
 %%% --------------------------------------------
 
-
-\IfPackageLoaded{booktabs}{
+\RequirePackage{booktabs}
+%\IfPackageLoaded{booktabs}{
 	\setlength\abovetopsep{0pt}
 	\setlength\aboverulesep{0pt}
 	\setlength\belowrulesep{0pt}
 	\setlength\belowbottomsep{0pt}
 	\setlength{\extrarowheight}{-0.3ex} % Verkleinerung der Abstandes oberhalb des Zeileninhaltes (zum vertikalen Zentrieren)
-}
+%}
 
 
 

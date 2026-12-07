@@ -37,7 +37,7 @@
 	% --- Paper Settings ---
 	%% Für Dissertationen nimmt KIT Scientific Publishing sowohl A4 als auch A5.
 	%% A4 wird einfach runterskaliert, muss aber entsprechend eine größere
-	%% Schrift haben, was ggf. Nacharbei mit sich ziehen kann.
+	%% Schrift haben, was ggf. Nacharbeit mit sich ziehen kann.
 	%% Daher besser direkt im A5-Format
   %paper=a4,
   paper=a5,
@@ -47,23 +47,23 @@
   % --- Base Font Size ---
 	%% Schriftgröße
   %fontsize=9pt,%  9pt ist dem KIT-Verlag bei A5 aktuell zu klein
-  fontsize=10pt,%  bei A5 ist 10pt Mindest-Schriftgröße (Forderung des KSP-Verlages)
+  fontsize=10pt,%  bei A5 ist 10pt Mindest-Schriftgröße (Vorgabe des KSP-Verlages)
 	%fontsize=14pt,%  % 11 bei A4.
 	% --- Koma Script Version ---
   version=last %,
 % ]{scrbook} % Mögliche Klassen scrartcl, scrreprt, scrbook
  ]{scrreprt} % 
 
-%% Scrhack macht float@addtolists-Warnung weg und verbessert Kompatibilität zu anderen Paketen
+%% Scrhack unterdrückt die  float@addtolists-Warnung und verbessert Kompatibilität zu anderen Paketen
 %% Braucht anscheinend eines der begrenzt verfügbaren TeX-\writes :-(
-\usepackage{scrhack}  %um Warnungen zu beheben
+\usepackage{scrhack}  %um Warnungen zu unterdrücken
 
 % Verwendung von ifthenelse
 \usepackage{ifthen}
 
 %%% Doc: ftp://tug.ctan.org/pub/tex-archive/macros/latex/contrib/xcolor/xcolor.pdf
 % Farben. Weitere Einstellungen in der Datei ColorSettings.tex
-% xcolor muss früher geladen werden, da ansonsten Optionen-Clash mit xelibertine?
+% xcolor muss früher geladen werden, da ansonsten Optionskonflikt mit xelibertine?
 % Incompatible: Do not load when using pstricks !
 \usepackage[%
 	table, % Load for using rowcolors command in tables
@@ -168,7 +168,7 @@
 %% In order to make this work, "makeglossaries <filename>" has to be run from the command line
 \IfDefined{makeglossaries}{\makeglossaries}
 %%
-%% makeindex is called implicitly thank to the package imakeidx
+%% makeindex is called implicitly thanks to the package imakeidx
 \IfDefined{makeindex}{\makeindex[options=-g -s ./preambel/IndexStyle.tex]}
 \IfDefined{makenomenclature}{\makenomenclature}
 %------------------------------------------------------------------------

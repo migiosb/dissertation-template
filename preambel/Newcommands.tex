@@ -113,9 +113,9 @@
 
 
 %Breite der Grafiken in einer fbox:
-\newcommand{\linewidthwithoutfbox}{\linewidth-2\fboxsep-2\fboxrule}
+\newcommand{\linewidthwithoutfbox}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
 
-% Hängender Absatz mit einer Pfeil am Anfang
+% Hängender Absatz mit einem Pfeil am Anfang
 \newlength{\arrowwidth}
 \settowidth{\arrowwidth}{\textrightarrow{}\ }
 \newcommand{\arrowparagraph}[1]{%
@@ -129,14 +129,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Notationstabelle mit zwei Spalten mit variablen Spaltenbreite %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Die Breite der ersten Spalte ist als optionaler Argument der Umgebung angebbar.
+%% Die Breite der ersten Spalte ist als optionales Argument der Umgebung angebbar.
 %% Default ist 4em.
 %% Die Breite der zweiten Spalte wird automatisch berechnet.
 \newenvironment{myNotationTable}[1][4em]{%
 		\begingroup%
 		\setlength{\tabcolsep}{0pt}% Kein Einzug bei Notation
-		\renewcommand{\arraystretch}{1.3}% Etwas mehr Abstand zwuischen den Zeilen, damit sie nicht zusammenfallen
-		%% Forderung des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight
+		\renewcommand{\arraystretch}{1.3}% Etwas mehr Abstand zwischen den Zeilen, damit sie nicht zusammenfallen
+		%% Vorgabe des KSP-Verlages: keine Worttrennung in einer Tabelle, daher \raggedright statt \RaggedRight
 		\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr#1-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-#1-2\tabcolsep\relax}}%
 	}{%
 		\end{longtable}%
@@ -146,19 +146,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Notationstabelle mit drei Spalten mit variablen Spaltenbreite %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Die Breite der ersten Spalte ist als optionaler Argument der Umgebung angebbar.
+%% Die Breite der ersten Spalte ist als optionales Argument der Umgebung angebbar.
 %% Default ist 30% der Seitenbreite (0.3\linewidth).
 %% Die Breite der zweiten Spalte wird automatisch berechnet.
 %% Die Breite der letzten Spalte ist fest auf 10% der Seitenbreite gesetzt (0.1\linewidth).
+\newlength{\formulaseplength}
 \newenvironment{myNotationDescTable}[1][0.3\linewidth]{%
 		\begingroup%
 		% Breite der dritten Spalte (Formelspalte) (anpassbar, 
 		% aktuell 10% der Seitenbreite (0.1\linewidth)):
-		\newlength{\formulaseplength}
 		\setlength{\formulaseplength}{0.1\linewidth}
 		\setlength{\tabcolsep}{0pt}% Kein Einzug bei Notation
 		\renewcommand{\arraystretch}{1.3}%
-		%% Forderung des KSP-Verlages: keine Zeilenumbrüche, daher \raggedright statt \RaggedRight
+		%% Vorgabe des KSP-Verlages: keine Zeilenumbrüche, daher \raggedright statt \RaggedRight
 		\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr#1-2\tabcolsep}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\formulaseplength-#1-2\tabcolsep\relax}>{\arraybackslash}p{\formulaseplength-2\tabcolsep}}%
 	}{%
 		\end{longtable}%
@@ -176,7 +176,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Zeilen der zweispaltigen Notationstabelle: %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% 2 Zellen, beide Zellen im Text-Fomrat
+%% 2 Zellen, beide Zellen im Text-Format
 \newcommand{\myNotationTableEntryText}[2]{{#1}&{#2}\\}
 %% 2 Zellen, erste Zelle ist in Mathe-Format
 \newcommand{\myNotationTableEntryMath}[2]{{$#1$}&{#2}\\}

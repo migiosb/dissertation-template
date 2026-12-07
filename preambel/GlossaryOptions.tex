@@ -159,8 +159,8 @@
 	\ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glsshortgenitive{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
-         \glsgenitive{#1} (\glsshortgenitive{#1})% use the long genitive form followed by the short form
+       }{% else (acronym has not been used yet):
+         \glsgenitive{#1} (\glsshortgenitive{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -175,8 +175,8 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
       \ifglsused{#1}{% if this acronym has been used:
         \Glsshortgenitive{#1}%use only the short form (capitalised)
-      }{% esle (acronym has not been used yet):
-        \Glsgenitive{#1} (\Glsshortgenitive{#1})% use the long genitive form followed by the short form
+      }{% else (acronym has not been used yet):
+        \Glsgenitive{#1} (\Glsshortgenitive{#1})% use the long form followed by the short form
         \glsunset{#1}% unset the "first use" flag
       }%
     }{% else (the entry is not an acronym):
@@ -191,8 +191,8 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glsshortdative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
-         \glsdative{#1} (\glsshortdative{#1})% use the long genitive form followed by the short form
+       }{% else (acronym has not been used yet):
+         \glsdative{#1} (\glsshortdative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -207,8 +207,8 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \Glsshortdative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
-         \Glsdative{#1} (\Glsshortdative{#1})% use the long genitive form followed by the short form
+       }{% else (acronym has not been used yet):
+         \Glsdative{#1} (\Glsshortdative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
          %\glsreset{#1}% reset the "first use" flag
        }%
@@ -225,8 +225,8 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glsshortaccusative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
-         \glsaccusative{#1} (\glsshortaccusative{#1})% use the long accusative form followed by the short form
+       }{% else (acronym has not been used yet):
+         \glsaccusative{#1} (\glsshortaccusative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -241,8 +241,8 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \Glsshortaccusative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
-         \Glsaccusative{#1} (\Glsshortaccusative{#1})% use the long accusative form followed by the short form
+       }{% else (acronym has not been used yet):
+         \Glsaccusative{#1} (\Glsshortaccusative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
@@ -257,7 +257,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glssplgenitive{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \glsplgenitive{#1} (\glssplgenitive{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
@@ -273,7 +273,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \Glssplgenitive{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \Glspluralgenitive{#1} (\Glssplgenitive{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
@@ -289,7 +289,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glsspldative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \glspldative{#1} (\glsspldative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
@@ -305,7 +305,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \Glsspldative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \Glspldative{#1} (\Glsspldative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
@@ -321,7 +321,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \glssplaccusative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \glsplaccusative{#1} (\glssplaccusative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
@@ -337,7 +337,7 @@
     \ifthenelse{\equal{\glsentrytype{#1}}{acronym}}{% if the entry is an acronym:
        \ifglsused{#1}{% if this acronym has been used:
          \Glssplaccusative{#1}% use only the short form
-       }{% esle (acronym has not been used yet):
+       }{% else (acronym has not been used yet):
          \Glsplaccusative{#1} (\Glssplaccusative{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%

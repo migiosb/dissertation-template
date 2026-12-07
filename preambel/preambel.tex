@@ -710,7 +710,7 @@ verbose,
 
 \lstdefinestyle{python}{
 				%style=numbers,%
-				%stile=nonumbers,%
+				%style=nonumbers,%
 				style=numbersframed,%
 				%style=nonumbersframed,%
 				language=Python,%
@@ -718,7 +718,7 @@ verbose,
 
 \lstdefinestyle{java}{
 				%style=numbers,%
-				%stile=nonumbers,
+				%style=nonumbers,
 				style=numbersframed,
 				%style=nonumbersframed,
         language=Java,%
@@ -726,7 +726,7 @@ verbose,
 
 \lstdefinestyle{C++}{
 				%style=numbers,%
-				%stile=nonumbers,%
+				%style=nonumbers,%
 				style=numbersframed,%
 				%style=nonumbersframed,%
         language=[Visual]C++,%
@@ -1363,7 +1363,7 @@ verbose,
 
 % darf erst nach allen KOMAoptions und recalctypearea und areaset usw. stehen. --> Direkt vor begin document:
 % Abstand zwischen Textunterkante und Seitenzahl kleiner.
-% Forderung des KSP-Verlages: mindestens 10mm bzw. 3 Zeilen
+% Vorgabe des KSP-Verlages: mindestens 10mm bzw. 3 Zeilen
 \setlength{\footskip}{\myfootskip}
 
 %% Großzügigere Abstände zwischen den Wörtern, dafür weniger Worttrennungen:
@@ -1379,7 +1379,7 @@ verbose,
    {\makebox[0.8em][l]{\textsuperscript{\thefootnotemark}}}%
 %
 
-%% Forderung des KSP-Verlages: Abstand Text <-> Fussnote auf mindestens 1,5 der normalen Leerzeile setzen
+%% Vorgabe des KSP-Verlages: Abstand Text <-> Fussnote auf mindestens 1,5 der normalen Leerzeile setzen
 \setlength{\skip\footins}{\myfootnoteskip} % Abstand Text <-> Fussnote
 
 
@@ -1408,15 +1408,15 @@ verbose,
 
 % -- Koma Schriften --
 
-%% Forderung des KSP-Verlages: Anfang der Überschriften auslinieren
+%% Vorgabe des KSP-Verlages: Anfang der Überschriften auslinieren
 \renewcommand*{\chapterformat}{\makebox[12mm][l]{\thechapter\autodot}}
 \renewcommand*{\sectionformat}{\makebox[12mm][l]{\thesection\autodot}}
 \renewcommand*{\subsectionformat}{\makebox[12mm][l]{\thesubsection\autodot}}
 \renewcommand*{\subsubsectionformat}{\makebox[12mm][l]{\thesubsubsection\autodot}}
 
-%% Forderung des KSP-Verlages: Alle Überschriften fett!
-%% Forderung des KSP-Verlagesg: Überschriften nicht in Blocksatz, sondern in Flattersatz
-%% Forderung des KSP-Verlages: keine Worttrennung in Überschriften, daher \raggedright statt \RaggedRight
+%% Vorgabe des KSP-Verlages: Alle Überschriften fett!
+%% Vorgabe des KSP-Verlagesg: Überschriften nicht in Blocksatz, sondern in Flattersatz
+%% Vorgabe des KSP-Verlages: keine Worttrennung in Überschriften, daher \raggedright statt \RaggedRight
 %\newcommand\SectionFontStyle{\bfseries \sffamily \RaggedRight}
 %\newcommand\SectionFontStyle{\bfseries \rmfamily \RaggedRight}
 \newcommand\SectionFontStyle{\raggedright \bfseries \rmfamily}
@@ -1463,10 +1463,10 @@ verbose,
 \setkomafont{descriptionlabel}{\itshape}
 
 
-%% Forderung des KSP-Verlages: Kopfzeilen kleiner als der Fließtext
+%% Vorgabe des KSP-Verlages: Kopfzeilen kleiner als der Fließtext
 %\setkomafont{pageheadfoot}{\normalfont\normalcolor\small\sffamily}%warum eingentlich sans?
 \setkomafont{pageheadfoot}{\normalfont\normalcolor\footnotesize}
-%% Forderung des KSP-Verlages: Kopfzeilen in der gleichen Größe wie der Fließtext, nicht fett
+%% Vorgabe des KSP-Verlages: Kopfzeilen in der gleichen Größe wie der Fließtext, nicht fett
 \setkomafont{pagenumber}{\normalfont\normalcolor\normalsize}
 
 
@@ -1476,7 +1476,7 @@ verbose,
 \IfChapterDefined{%
 	\addtokomafont{chapter}{\color{sectioncolor}} % Farbe der Ueberschriften
 }
-%% Forderung des KSP-Verlages: keine Worttrennung in Überschriften, daher \raggedright statt \RaggedRight
+%% Vorgabe des KSP-Verlages: keine Worttrennung in Überschriften, daher \raggedright statt \RaggedRight
 \renewcommand*{\raggedsection}{\raggedright} % Titelzeile linksbuendig, haengend
 %% indirekte Auswirkung auch auf \raggedchapter
 
@@ -2457,7 +2457,7 @@ afterskip=\myparagraphafterskip%
 
 
 %%%% PW
-%%%% Scrhack macht float@addtolists-Warnung weg und verbessert Kompatibilität zu anderen Paketen
+%%%% Scrhack unterdrückt die  float@addtolists-Warnung und verbessert Kompatibilität zu anderen Paketen
 %%% Braucht anscheinend eines der begrenzt verfügbaren TeX-\writes :-(
 %\usepackage[%
 %%hyperref=false

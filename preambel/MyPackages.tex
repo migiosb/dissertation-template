@@ -29,7 +29,7 @@
 		%partopsep=0.2\baselineskip,%
 }
 %% Flattersatz in itemize- und enumerate-Umgebungen erzwingen
-%% Forderung des KSP-Verlages: keine Worttrennung in Aufzählungen, daher \raggedright statt \RaggedRight
+%% Vorgabe des KSP-Verlages: keine Worttrennung in Aufzählungen, daher \raggedright statt \RaggedRight
 %\AtBeginEnvironment{itemize}{\preto\item{\RaggedRight}}
 \AtBeginEnvironment{itemize}{\preto\item{\raggedright}}
 \AtBeginEnvironment{enumerate}{\preto\item{\raggedright}}
@@ -68,7 +68,7 @@
 
 %Einschliessen von Matlab-Grafiken:
 \usepackage{pgfplots}
-%Externe Generierung von plots, s. https://tex.stackexchange.com/questions/7953/how-to-expand-texs-main-memory-size-pgfplots-memory-overload
+%Externe Generierung von Plots, s. https://tex.stackexchange.com/questions/7953/how-to-expand-texs-main-memory-size-pgfplots-memory-overload
 %% Braucht -shell-escape Kompilieroption!!!
 
 \pgfplotsset{
@@ -190,6 +190,6 @@ nohypertypes={acronym,notation}, % keine Hyperlinks für Acronyme und Notation
 
 %% Zusatzpakete für Glossar-Stile "longragged" und "longbooktabs"
 %% Hack: stattdessen eigenes Stil "mylongglossstyle" definieren (s. Datei GlossaryOptions.tex)
-%\usepackage{glossary-longragged} %zusätzlich laden um Glossareinträge linksbündig zu setzen (Forderung des KSP-Verlages)
+%\usepackage{glossary-longragged} %zusätzlich laden um Glossareinträge linksbündig zu setzen (Vorgabe des KSP-Verlages)
 %%\usepackage{glossary-longbooktabs}
 

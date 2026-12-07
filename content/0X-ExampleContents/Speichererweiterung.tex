@@ -4,17 +4,16 @@
 \label{sec:Speichererweiterung}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-Sollte bei der Kompilierung der Vorlage die \index{Kompilierfehler!TeX capacity exceeded}\index{Fehler!TeX capacity exceeded}Fehler-Meldung \enquote{\texttt{TeX capacity exceeded}} auftreten,
+Tritt bei der Kompilierung der Vorlage die \index{Kompilierfehler!TeX capacity exceeded}\index{Fehler!TeX capacity exceeded}Fehlermeldung \enquote{\texttt{TeX capacity exceeded}},
 bedeutet dies, dass die von der LaTeX"=Distribution vorgesehene Arbeitsspeicherkapazität
 nicht ausreicht, um die Datenmenge zu verarbeiten.
-Wenn im Code kein Fehler vorliegt (\zB eine vergessene Klammer,
-die ebenfalls für eine solche Fehlermeldung sorgen kann),
-kann dies auch daran liegen, dass die Verarbeitung umfangreicher TikZ\index{TikZ}-Bilder oder Bibliographien 
-Zusatzspeicher benötigen.
+Eine häufige Ursache für diese Fehlermeldung ist ein Fehler im Code, \zB eine vergessene Klammer.
+Ist dies nicht der Fall, kann die Ursache auch darin bestehen,
+dass Zusatzspeicher für die Verarbeitung umfangreicher TikZ\index{TikZ}-Bilder oder Bibliografien benötigt wird.
 Um den Speicher zu erweitern, gibt es zwei Möglichkeiten.
 Zum einen kann man bei jedem Aufruf von \texttt{xelatex}\index{xelatex} die Optionen zur Speichererweiterung,
 \zB \printkeyword{-main-memory=500000000}, \printkeyword{-extra-mem-top=500000000}, \printkeyword{-extra-mem-bot=500000000} und ggf. weitere setzen.
-Zum anderen kann man diese Einstellungen ein für alle Male direkt bei den LaTeX-Distributionen setzen.
+Zum anderen kann man diese Einstellungen ein für alle Male direkt bei den LaTeX"=Distributionen setzen.
 
 Unter TeX Live\index{TeX Live} kann die Einstellung in der Datei
 \printfilepathquoted{/Pfad-zur-TeXLive/texmf.cnf} vorgenommen werden.
