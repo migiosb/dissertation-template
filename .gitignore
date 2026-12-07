@@ -41,6 +41,7 @@
 *.wrt
 *.xdv
 *.xdy
+build_report.html
 
 # Files and directories to be expicitly included into version control
 !images/*
