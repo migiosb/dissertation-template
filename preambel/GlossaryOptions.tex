@@ -274,7 +274,7 @@
        \ifglsused{#1}{% if this acronym has been used:
          \Glssplgenitive{#1}% use only the short form
        }{% else (acronym has not been used yet):
-         \Glspluralgenitive{#1} (\Glssplgenitive{#1})% use the long form followed by the short form
+         \Glsplgenitive{#1} (\Glssplgenitive{#1})% use the long form followed by the short form
          \glsunset{#1}% unset the "first use" flag
        }%
     }{% else (the entry is not an acronym):
